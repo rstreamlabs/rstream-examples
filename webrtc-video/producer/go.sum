@@ -92,8 +92,8 @@ github.com/quic-go/webtransport-go v0.11.1 h1:rrFQMO+7/52ZDJ04fsrjIaWqn6q1z1MYo9
 github.com/quic-go/webtransport-go v0.11.1/go.mod h1:SHgEzUFVyj+9WUSuGB1P6Zd351Pww2leWV3SwlTovkA=
 github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWbZV6S5g=
 github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
-github.com/rstreamlabs/pion-interceptor v0.1.48-0.20261120195505-42084506419c h1:D+OUrKOvme8Lk+ZID1f7HjV5NQW3JTNOWRoki7dO+eo=
-github.com/rstreamlabs/pion-interceptor v0.1.48-0.20261120195505-42084506419c/go.mod h1:qrl7kkJWwa2a2HQZrSTqb5slIZf4uzLW0KVr2VN9Cec=
+github.com/rstreamlabs/pion-interceptor v0.1.48-0.20261212143048-a132c2acd186 h1:7DZo4dzW+JZpYA6CNgqxqWyfzgqdQuHM7DbuZ1nj6XA=
+github.com/rstreamlabs/pion-interceptor v0.1.48-0.20261212143048-a132c2acd186/go.mod h1:qrl7kkJWwa2a2HQZrSTqb5slIZf4uzLW0KVr2VN9Cec=
 github.com/rstreamlabs/pion-webrtc/v4 v4.2.19-0.20261122110652-554c2beea9f1 h1:FvppqS4vRQ6gyOInLfpyOXqcA2+Q2D0gQ1edcmtXIuE=
 github.com/rstreamlabs/pion-webrtc/v4 v4.2.19-0.20261122110652-554c2beea9f1/go.mod h1:l9Z7QAJDZCIhJY270Tn0/WJ70NiuKFwECqmcVUaF9v4=
 github.com/rstreamlabs/rstream-go v1.39.0 h1:MW/ALQDAgcCshFJjPda6bBkfk7IoZeLVPZqB3PzeCcU=
