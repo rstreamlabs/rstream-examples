@@ -9,7 +9,7 @@ The browser talks to Next.js. The model runs on the worker, which opens an outbo
 | Where   | What you need                                                                                                                                         |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Web app | Git, Node.js 24, npm 11, and OpenSSL. The lockfile uses npm 11.19.1.                                                                                  |
-| Worker  | Git, Go 1.27.4, Make, CMake, and a C/C++ toolchain. Apple Silicon uses Metal by default.                                                              |
+| Worker  | Git, Go 1.27.5, Make, CMake, and a C/C++ toolchain. Apple Silicon uses Metal by default.                                                              |
 | rstream | A hosted project and its endpoint, application client credentials for the web app, and the [rstream CLI](https://rstream.io/download) for the worker. |
 
 The same laptop can run both roles. The default worker model, `qwen3:4b`, downloads roughly 2.5 GB of weights on first run. Allow room for the download, the native build, and the model in memory. See the [worker model and hardware guide](worker/README.md#models).

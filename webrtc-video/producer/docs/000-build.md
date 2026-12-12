@@ -4,7 +4,7 @@ Return to the [producer overview](../README.md) for the application path. Run co
 
 ## Requirements
 
-Use Go 1.27.4 or newer, Git, a C compiler, `pkg-config` and the GStreamer headers and libraries. The viewer build and its tests use Node.js 24 with npm. The no-viewer build uses Go and the native media dependencies.
+Use Go 1.27.5 or newer, Git, a C compiler, `pkg-config` and the GStreamer headers and libraries. The viewer build and its tests use Node.js 24 with npm. The no-viewer build uses Go and the native media dependencies.
 
 The H.264 test pattern uses `videotestsrc`, `videoconvert`, `x264enc`, `h264parse` and `appsink`. The AV1 test pattern uses `av1enc` and `av1parse` in place of the H.264 encoder and parser. Check the elements for your profile with `gst-inspect-1.0`. Review the codec and receiver limits before changing a pipeline. [Media compatibility](001-configuration.md#media-compatibility).
 
@@ -18,7 +18,7 @@ Install Xcode Command Line Tools for the C compiler. The [Homebrew GStreamer for
 
 ### Ubuntu / Debian
 
-Install Go `1.27.4` or newer using the [Go installation instructions](https://go.dev/doc/install)
+Install Go `1.27.5` or newer using the [Go installation instructions](https://go.dev/doc/install)
 and check `go version`. The distribution's default `golang` package can be
 older than the module requires. Then install the native dependencies:
 

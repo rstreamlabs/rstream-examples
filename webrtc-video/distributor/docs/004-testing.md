@@ -4,7 +4,7 @@ Return to the [distributor overview](../README.md) for the application path. Run
 
 ## Run local tests
 
-Install Go 1.27.4 or newer and Git. Run the adapter unit tests.
+Install Go 1.27.5 or newer and Git. Run the adapter unit tests.
 
 ```sh
 make test
