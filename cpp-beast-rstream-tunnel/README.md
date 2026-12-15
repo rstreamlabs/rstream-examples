@@ -6,8 +6,9 @@ tunnel and owns the HTTP handler.
 
 ## Build the application
 
-Use a C++20 compiler, CMake 3.22 or newer, Conan 2, Python 3 and Make.
-Install Ninja for Conan source builds. From the root of the examples checkout, enter the C++ sample.
+Use a C++20 compiler, Conan 2, Python 3, Make and Ninja. The presets generated
+by Conan require CMake 3.23 or newer. From the root of the examples checkout,
+enter the C++ sample.
 
 ```sh
 cd cpp-beast-rstream-tunnel
