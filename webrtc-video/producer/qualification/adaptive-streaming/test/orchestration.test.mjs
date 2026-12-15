@@ -384,11 +384,11 @@ test("captures scheduler evidence from both media hosts", async () => {
   );
   assert.match(
     dockerfile,
-    /COPY producer\/qualification\/adaptive-streaming\/sample-host-cpu\.sh \/usr\/local\/bin\/rstream-sample-host-cpu/,
+    /COPY --chmod=0555 producer\/qualification\/adaptive-streaming\/sample-host-cpu\.sh \/usr\/local\/bin\/rstream-sample-host-cpu/,
   );
   assert.match(
     browserDockerfile,
-    /COPY producer\/qualification\/adaptive-streaming\/sample-host-cpu\.sh \/usr\/local\/bin\/rstream-sample-host-cpu/,
+    /COPY --chmod=0555 producer\/qualification\/adaptive-streaming\/sample-host-cpu\.sh \/usr\/local\/bin\/rstream-sample-host-cpu/,
   );
   assert.match(
     dockerignore,
