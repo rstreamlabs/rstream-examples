@@ -14,8 +14,12 @@ properties required for database administration and application traffic:
   or timeout.
 
 The runner uses an isolated Compose project, dynamic loopback ports, a unique
-private tunnel name, and finite workloads. It never modifies the database from
-the quick-start stack.
+private tunnel name, and finite workloads. The server builds under the local tag
+`rstream-postgres-qualification:18-alpine`. Each start generates a fresh
+two-day test certificate and key in memory. The quick-start stack and
+client containers continue to use `postgres:18-alpine` from Docker Hub.
+Use `--skip-build` only after building the local server from the same
+revision.
 
 ## Run
 

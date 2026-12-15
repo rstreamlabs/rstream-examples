@@ -1,5 +1,9 @@
 services:
   postgres:
+    image: rstream-postgres-qualification:18-alpine
+    pull_policy: never
+    tmpfs:
+      - /var/lib/postgresql/tls
     build:
       context: .
       dockerfile: qualification/Postgres.Dockerfile
