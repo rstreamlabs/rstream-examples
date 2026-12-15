@@ -44,8 +44,8 @@ github.com/quic-go/webtransport-go v0.11.1 h1:rrFQMO+7/52ZDJ04fsrjIaWqn6q1z1MYo9
 github.com/quic-go/webtransport-go v0.11.1/go.mod h1:SHgEzUFVyj+9WUSuGB1P6Zd351Pww2leWV3SwlTovkA=
 github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWbZV6S5g=
 github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
-github.com/rstreamlabs/rstream-go v1.38.1 h1:E+ol5ctMjPkbDhu60ZBpZpyA2fol84wfdYcntgSSz1U=
-github.com/rstreamlabs/rstream-go v1.38.1/go.mod h1:T9sGdSdwp9sQiu4DKeSHDF+7dnIszIrULvWmQfdcBoQ=
+github.com/rstreamlabs/rstream-go v1.40.0 h1:6WsN82puUz0X1DNtmvtN2NCDDAJY+svncr/IFr//4HI=
+github.com/rstreamlabs/rstream-go v1.40.0/go.mod h1:UaIzN43wSRB4LajlVylSZOBGjfCBsmBDjmq9f2NM5Ws=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/thales-e-security/pool v0.0.2 h1:RAPs4q2EbWsTit6tpzuvTFlgFRJ3S8Evf5gtvVDbmPg=

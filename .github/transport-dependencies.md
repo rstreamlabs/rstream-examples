@@ -1,11 +1,15 @@
 # Go transport dependencies
 
-The LLM worker and private MASQUE gateway use Go SDK v1.38.1 with QUIC
+The LLM worker and private MASQUE gateway use Go SDK v1.40.0 with QUIC
 v0.60.0, WebTransport v0.11.1,
 MASQUE v0.4.0, CONNECT-IP v0.1.0 and DTLS v3.1.15.
 `TestReviewedTransportDependencyGraph` checks the linked versions.
 
-The video producer uses Go SDK v1.39.0. The producer and distributor build
+The video producer uses Go SDK v1.40.0. The optional relay diagnostic builds
+the CLI from the same locked module and uses its verified ICE preparation.
+The report records the selected module version.
+
+The producer and distributor build
 against separate module graphs with the same verified ICE v4.4.9 patch and
 Transport v5. Keep their WebRTC and Interceptor fork revisions together.
 The WebRTC fork uses the Interceptor feedback package. Run both Makefiles

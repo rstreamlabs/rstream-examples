@@ -8,7 +8,16 @@ const filter = fileURLToPath(new URL("../doctor-report.jq", import.meta.url));
 function sanitize(report, exitCode) {
   const result = spawnSync(
     "jq",
-    ["--argjson", "exit_code", String(exitCode), "-f", filter],
+    [
+      "--argjson",
+      "exit_code",
+      String(exitCode),
+      "--arg",
+      "cli_version",
+      "1.40.0",
+      "-f",
+      filter,
+    ],
     { input: JSON.stringify(report), encoding: "utf8" },
   );
   assert.equal(result.status, 0, result.stderr);
@@ -48,6 +57,7 @@ test("publishes only known connectivity outcomes without private diagnostic text
   assert.equal(report.tokenExpired, true);
   assert.equal(report.reportAvailable, true);
   assert.equal(report.scope, "runner-host");
+  assert.equal(report.cliVersion, "1.40.0");
   assert.equal(JSON.stringify(report).includes(secret), false);
 });
 
