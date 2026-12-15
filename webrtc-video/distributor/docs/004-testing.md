@@ -72,7 +72,14 @@ sudo sysctl -w net.core.wmem_max=7500000
 
 After the run, use `sudo sysctl -w` with the values you recorded to restore any limit you changed. The performance gate requires sufficient UDP buffers even when video plays. See the [quic-go buffer guidance](https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes).
 
-The finite browser qualification needs Docker, Git, Go, jq, Node.js 24, rstream CLI 1.29.0 or newer, and an explicit rstream context. The runner builds its own browser image and enables edge authentication by default. Open `result.json` in the output directory for the verdict and individual gates.
+The browser tests require Docker, Git, Go 1.27.5 or newer, jq and Node.js 24.
+The runner builds its own browser image. Use an empty output directory
+outside the checkout. Open `result.json` for the verdict and individual checks.
+
+### Qualify a tunnel
+
+Use rstream CLI 1.29.0 or newer with a non-production context prepared for
+qualification. The runner enables edge authentication by default.
 
 ```bash
 RSTREAM_CONTEXT="your-qualification-context" \
@@ -83,17 +90,32 @@ qualification/end-to-end/run.sh /tmp/rstream-video-result
 The runner identifies the exact temporary producer tunnel and project before
 minting a WHEP-path-scoped connect token. The token remains in process memory
 and the WHEP URL; result files record only that edge authentication was active.
-Set `RSTREAM_CONTEXT` to a non-production context prepared for qualification. Use `RSTREAM_DISTRIBUTOR_MODE=direct` for the one-to-one reference, or `mediamtx-native` for the static native WHEP path. Keep edge authentication enabled for release qualification.
+Use `RSTREAM_DISTRIBUTOR_MODE=direct` for the one-to-one reference, or `mediamtx-native` for the static native WHEP path. Keep edge authentication enabled for release qualification.
 
-For a direct media diagnostic without an external control-plane dependency,
-unset `RSTREAM_CONTEXT` and set `RSTREAM_DISTRIBUTOR_CONTROL_PATH=local`,
-`RSTREAM_DISTRIBUTOR_MODE=direct` and `RSTREAM_DISTRIBUTOR_EDGE_AUTH=false`.
-No rstream CLI configuration or credentials are read. The producer stays on an
-isolated Docker bridge with no published host ports; a qualification-only
-proxy preserves the local quality API's loopback restriction and exposes only
-WHEP and read-only observations. Results explicitly record `controlPath: local`.
-This diagnoses direct media independently; it does not qualify tunnels, TURN,
-edge authentication or MediaMTX. Other modes reject this option.
+### Test media locally
+
+Run from `webrtc-video/distributor`. This example tests adaptive MediaMTX
+without a hosted project. Set `RSTREAM_DISTRIBUTOR_MODE=direct` to compare
+one viewer connected directly to the producer. The native MediaMTX mode
+requires a hosted context.
+
+```bash
+(
+  unset RSTREAM_CONTEXT
+  RSTREAM_DISTRIBUTOR_CONTROL_PATH=local \
+  RSTREAM_DISTRIBUTOR_MODE=mediamtx \
+  RSTREAM_DISTRIBUTOR_EDGE_AUTH=false \
+  qualification/end-to-end/run.sh "$(mktemp -d)"
+)
+```
+
+The runner reads no rstream CLI credentials. The containers use a dedicated
+Docker bridge without published host ports. The local proxy exposes WHEP
+and read-only observations. Check `mode`, `profile.controlPath` (`local`) and
+`passed` in the reported result file. The local run does not qualify tunnels,
+TURN or edge authentication.
+
+### Check startup and recovery
 
 For a separate activation and cancellation check, use
 `RSTREAM_DISTRIBUTOR_STARTUP_CYCLES=true` with the same command and an empty

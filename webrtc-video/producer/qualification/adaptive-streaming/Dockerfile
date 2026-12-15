@@ -7,7 +7,7 @@ COPY producer/internal/web/embed ./internal/web/embed
 COPY shared ../shared
 RUN npm run build
 
-FROM golang:1.27.3-bookworm AS build
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
@@ -49,8 +49,8 @@ COPY --from=build /src/out/ice-patch/provenance.json ./webrtc-video-producer.ice
 COPY --from=build /out/local-control ./local-control
 COPY --from=build /out/libgstlatencystamp.so ./gstreamer-plugins/
 ENV GST_PLUGIN_PATH=/app/gstreamer-plugins
-COPY producer/config.test-pattern.h264.twcc-gcc.yaml ./config.yaml
-COPY producer/qualification/adaptive-streaming/sample-host-cpu.sh /usr/local/bin/rstream-sample-host-cpu
+COPY --chmod=0444 producer/config.test-pattern.h264.twcc-gcc.yaml ./config.yaml
+COPY --chmod=0555 producer/qualification/adaptive-streaming/sample-host-cpu.sh /usr/local/bin/rstream-sample-host-cpu
 USER rstream
 ENTRYPOINT ["/app/webrtc-video-producer"]
 CMD ["-config", "/app/config.yaml"]
