@@ -21,7 +21,13 @@ config:
 wait:
 	$(DOCKER_COMPOSE) exec -T postgres sh -c 'until pg_isready -h 127.0.0.1 -U app -d app; do sleep 1; done'
 
-test: start wait query
+test: check-qualification-image start wait query
+
+.PHONY: check-qualification-image
+check-qualification-image:
+	@test "$$($(DOCKER_COMPOSE) -f compose.yaml -f qualification/compose.yaml config --images)" = "rstream-postgres-qualification:18-alpine" || { \
+		echo "The test server needs its own local image tag" >&2; exit 1; \
+	}
 
 query:
 	$(DOCKER_COMPOSE) exec -T postgres psql -h 127.0.0.1 -U app -d app -c 'select id, body from notes order by id limit 5;'
