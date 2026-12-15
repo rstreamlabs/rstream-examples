@@ -19,7 +19,7 @@
     "verify": "npm run test && npm run build && npm run audit"
   },
   "dependencies": {
-    "@rstreamlabs/runtime": "0.10.4",
+    "@rstreamlabs/runtime": "0.10.9",
     "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
