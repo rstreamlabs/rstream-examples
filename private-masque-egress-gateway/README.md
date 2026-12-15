@@ -8,7 +8,7 @@ checks target addresses before dialing them.
 
 ## Verify locally
 
-Use Go 1.27.4 or newer, Git, Make, and a C compiler for race tests. From the root of the examples checkout, enter the gateway directory and run the local checks. They use loopback fixtures and require no rstream account.
+Use Go 1.27.5 or newer, Git, Make, and a C compiler for race tests. From the root of the examples checkout, enter the gateway directory and run the local checks. They use loopback fixtures and require no rstream account.
 
 ```sh
 cd private-masque-egress-gateway

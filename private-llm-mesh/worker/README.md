@@ -7,7 +7,7 @@ tool calls.
 
 ## Build and run
 
-Install Git, Go 1.27.4, Make, CMake, a C/C++ toolchain, and the
+Install Git, Go 1.27.5, Make, CMake, a C/C++ toolchain, and the
 [rstream CLI](https://rstream.io/download). Sign in on the worker machine if needed.
 
 ```bash

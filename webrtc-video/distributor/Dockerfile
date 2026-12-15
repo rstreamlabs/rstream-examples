@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 
 RUN apk add --no-cache git
 WORKDIR /src
@@ -10,7 +10,7 @@ COPY distributor/cmd ./cmd
 COPY distributor/internal ./internal
 RUN CGO_ENABLED=0 go build -modfile=out/ice-patch/go.mod -trimpath -ldflags="-s -w" -o /out/rstream-video-distributor ./cmd/rstream-video-distributor
 
-FROM golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS mediamtx
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS mediamtx
 
 RUN apk add --no-cache python3
 WORKDIR /build
