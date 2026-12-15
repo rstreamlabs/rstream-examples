@@ -216,8 +216,16 @@ jobs:
           diagnostic_directory="$(mktemp -d)"
           trap 'rm -rf -- "$diagnostic_directory"' EXIT
           chmod 700 "$diagnostic_directory"
-          GOBIN="$diagnostic_directory" \
-            go install github.com/rstreamlabs/rstream-go/cmd/rstream@v1.32.10
+          cli_version=$(go -C ../.. list -m -f '{{.Version}}' github.com/rstreamlabs/rstream-go)
+          [[ "$cli_version" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          cli_source=$(go -C ../.. mod download -json "github.com/rstreamlabs/rstream-go@$cli_version" | jq -er .Dir)
+          cli_build="$diagnostic_directory/source"
+          mkdir "$cli_build"
+          cp -R "$cli_source/." "$cli_build/"
+          chmod -R u+rwX "$cli_build"
+          modfile=$(GOWORK=off GOFLAGS='' go -C "$cli_build" run ./tools/icepatch)
+          GOWORK=off go -C "$cli_build" build -modfile="$modfile" -trimpath \
+            -o "$diagnostic_directory/rstream" ./cmd/rstream
           status=0
           timeout --kill-after=5s 45s \
             "${diagnostic_directory}/rstream" --context qualification doctor --output json \
@@ -229,7 +237,7 @@ jobs:
             "${diagnostic_directory}/report.json" >/dev/null 2>&1; then
             printf '{}\n' >"${diagnostic_directory}/report.json"
           fi
-          jq --argjson exit_code "$status" -f doctor-report.jq \
+          jq --argjson exit_code "$status" --arg cli_version "${cli_version#v}" -f doctor-report.jq \
             "${diagnostic_directory}/report.json" \
             >"${OUTPUT_DIRECTORY}/runner-connectivity.json"
           # Distinguish basic TCP reachability from the SDK TLS/QUIC probes.

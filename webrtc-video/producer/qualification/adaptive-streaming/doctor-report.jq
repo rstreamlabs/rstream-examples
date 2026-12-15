@@ -20,7 +20,7 @@ def address_family:
 
 {
   schemaVersion: 2,
-  cliVersion: "1.32.10",
+  cliVersion: $cli_version,
   scope: "runner-host",
   exitCode: $exit_code,
   reportAvailable: (.checks | type == "array"),
