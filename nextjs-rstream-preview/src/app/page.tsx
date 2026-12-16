@@ -26,11 +26,11 @@ export default async function Home() {
           </a>
         </div>
         <div className="mt-10 max-w-4xl space-y-4">
-          <p className="text-xs font-medium uppercase text-muted-foreground">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
             rstream tunnels · Webhooks · Next.js
           </p>
           <h1
-            className="text-4xl font-semibold text-foreground sm:text-5xl lg:text-6xl"
+            className="text-4xl font-[465] tracking-[-0.06em] leading-[1.06] text-balance text-foreground sm:text-5xl lg:text-6xl"
             id="page-title"
           >
             Webhook inbox.
@@ -47,7 +47,7 @@ export default async function Home() {
       >
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-medium uppercase text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
               Endpoint
             </p>
             <h2
@@ -59,7 +59,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
-          <span className="shrink-0 text-xs font-medium uppercase text-muted-foreground">
+          <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
             POST
           </span>
           <code className="min-w-0 [overflow-wrap:anywhere] font-mono text-sm">
@@ -81,7 +81,7 @@ export default async function Home() {
       <section className="flex-1 py-8" aria-labelledby="deliveries">
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-medium uppercase text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
               Recent deliveries
             </p>
             <h2
@@ -114,7 +114,7 @@ export default async function Home() {
             role="table"
           >
             <div className="overflow-x-auto">
-              <div className="grid min-w-[58rem] grid-cols-[minmax(9rem,1.1fr)_minmax(11rem,1.2fr)_minmax(8rem,0.8fr)_minmax(12rem,1fr)_minmax(14rem,1fr)] items-center gap-4 bg-muted px-4 py-3 text-xs font-medium uppercase text-muted-foreground">
+              <div className="grid min-w-[58rem] grid-cols-[minmax(9rem,1.1fr)_minmax(11rem,1.2fr)_minmax(8rem,0.8fr)_minmax(12rem,1fr)_minmax(14rem,1fr)] items-center gap-4 bg-muted px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
                 <span role="columnheader">Event</span>
                 <span role="columnheader">Repository</span>
                 <span role="columnheader">Sender</span>

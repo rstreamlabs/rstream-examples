@@ -6,7 +6,7 @@
     "@parcel/watcher@2.6.0": true
   },
   "scripts": {
-    "build:css": "mkdir -p ./internal/web/generated && tailwindcss -i ./internal/web/embed/input.css -o ./internal/web/generated/app.css --minify",
+    "build:css": "mkdir -p ./internal/web/generated && esbuild node_modules/@fontsource-variable/space-grotesk/index.css --bundle --loader:.woff2=dataurl --minify --outfile=./internal/web/generated/fonts.css && tailwindcss -i ./internal/web/embed/input.css -o ./internal/web/generated/app.css --minify",
     "build:js": "mkdir -p ./internal/web/generated && esbuild ./internal/web/embed/app.ts --bundle --format=esm --target=es2022 --minify --outfile=./internal/web/generated/app.js",
     "build": "npm run build:js && npm run build:css",
     "check:ts": "tsc --noEmit",
@@ -28,6 +28,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.0",
     "@rstreamlabs/rstream": "3.11.1",
     "zod": "^4.6.7"
   },

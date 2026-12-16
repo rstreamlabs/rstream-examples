@@ -4,7 +4,7 @@ package web
 
 import "embed"
 
-//go:embed embed/index.html generated/*
+//go:embed embed/index.html generated/app.css generated/app.js
 var embeddedAssets embed.FS
 
 func EmbeddedViewerAvailable() bool {

@@ -47,10 +47,10 @@ export default async function Page() {
       ) : (
         <section className="flex flex-1 items-center justify-center px-4">
           <div className="w-full max-w-md space-y-6 text-center">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
               Local models · your machines
             </p>
-            <h1 className="text-3xl font-semibold text-foreground sm:text-4xl">
+            <h1 className="text-3xl font-[465] tracking-[-0.06em] leading-[1.06] text-balance text-foreground sm:text-4xl">
               Chat with open models running on your own machines.
             </h1>
             <p className="text-base leading-8 text-muted-foreground">

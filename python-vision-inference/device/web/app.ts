@@ -317,12 +317,12 @@ const dash = (value: number | null | undefined, suffix: string): string =>
   value == null ? "–" : `${value}${suffix}`;
 
 const chip = (active: boolean): string =>
-  "inline-flex items-center gap-2 rounded-md border border-[#171512]/15 px-3 py-1 " +
-  (active ? "bg-[#171512] text-white" : "bg-[#f5f2e9] text-[#171512]");
+  "inline-flex items-center gap-2 rounded-md border border-foreground/15 px-3 py-1 " +
+  (active ? "bg-foreground text-white" : "bg-background text-foreground");
 
 function mutedItem(text: string): HTMLLIElement {
   const li = document.createElement("li");
-  li.className = "text-[#4f4a43]";
+  li.className = "text-muted-foreground";
   li.textContent = text;
   return li;
 }
@@ -427,7 +427,7 @@ function workerRow(
   button.dataset.worker = worker.name;
   button.className = chip(worker.name === status.worker) + " cursor-pointer";
   if (isPinned) {
-    button.className += " ring-2 ring-[#171512]/40 ring-offset-1";
+    button.className += " ring-2 ring-foreground/40 ring-offset-1";
   }
   button.textContent = worker.name;
   button.title = isPinned
@@ -437,13 +437,13 @@ function workerRow(
   const meta = workerMeta(worker);
   if (meta !== "") {
     const metaEl = document.createElement("span");
-    metaEl.className = "text-xs text-[#6b665c]";
+    metaEl.className = "text-xs text-muted-foreground";
     metaEl.textContent = meta;
     li.appendChild(metaEl);
   }
   if (isPinned) {
     const tag = document.createElement("span");
-    tag.className = "text-[11px] font-medium uppercase text-[#6b665c]";
+    tag.className = "text-[11px] font-medium uppercase text-muted-foreground";
     tag.textContent = "pinned";
     li.appendChild(tag);
   }
@@ -541,12 +541,12 @@ function renderDetections(status: Status): void {
     ...status.detections.map((det) => {
       const li = document.createElement("li");
       li.className =
-        "flex items-center justify-between rounded-md border border-[#171512]/15 bg-[#f5f2e9] px-3 py-2";
+        "flex items-center justify-between rounded-md border border-foreground/15 bg-background px-3 py-2";
       const label = document.createElement("span");
-      label.className = "font-medium text-[#171512]";
+      label.className = "font-medium text-foreground";
       label.textContent = det.label;
       const count = document.createElement("span");
-      count.className = "text-xs text-[#6b665c]";
+      count.className = "text-xs text-muted-foreground";
       count.textContent = `×${det.count}`;
       li.append(label, count);
       return li;
