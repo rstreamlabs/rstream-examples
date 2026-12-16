@@ -54,6 +54,8 @@ With managed inventory, the dashboard stores registered devices in PostgreSQL an
 
 The app also exposes `POST /api/rstream/webhook`. rstream signs lifecycle events for this endpoint, the app verifies them with the JavaScript SDK, and tunnel lifecycle events update the device presence timestamps from the labels attached to the short-lived producer token. `tunnel.created` records when the device came online, and `tunnel.deleted` records when it was last seen before going offline.
 
+When the set of online devices changes, the dashboard reads the timestamps from `GET /api/devices` after a short delay. If the event has not arrived or the request fails, the watch still controls playback. A missing timestamp does not mean that a device has never connected.
+
 Producer OpenMetrics stay on the device boundary. Enable the private metrics
 listener in `../producer/config.provisioning.h264.yaml` and let a collector on
 the device or edge host scrape it; the Next.js application does not proxy the
