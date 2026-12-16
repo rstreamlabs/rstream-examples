@@ -1,5 +1,6 @@
 import { type Metadata } from "next"
 
+import "@fontsource-variable/space-grotesk"
 import "@/styles/globals.css"
 
 export const metadata: Metadata = {

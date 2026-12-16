@@ -55,6 +55,74 @@ const privateKey = generateKeyPairSync("ec", { namedCurve: "secp521r1" })
 const turnPublicKey = generateKeyPairSync("ec", { namedCurve: "secp521r1" })
   .publicKey.export({ type: "spki", format: "der" })
   .toString("hex")
+async function checkWatchTimestamps(
+  context,
+  origin,
+  device,
+  setClientListStatus,
+) {
+  setClientListStatus(403)
+  const page = await context.newPage()
+  const tunnel = {
+    id: "personal-tunnel",
+    status: "online",
+    protocol: "http",
+    labels: { app: "webrtc-video-platform", user: "alice", device: device.id },
+  }
+  try {
+    let history = device
+    await page.route("**/api/devices", (route) =>
+      route.fulfill({ json: { devices: [history] } }),
+    )
+    const connected = Promise.withResolvers()
+    await page.routeWebSocket(/^wss?:/, (ws) => {
+      connected.resolve(ws)
+      ws.send(
+        JSON.stringify({
+          type: "state.initial",
+          object: {
+            snapshot_at: new Date().toISOString(),
+            clients: [],
+            tunnels: [],
+          },
+        }),
+      )
+    })
+    await page.goto(origin)
+    await page.getByText("Offline", { exact: true }).first().waitFor()
+    const socket = await Promise.race([
+      connected.promise,
+      new Promise((_, reject) =>
+        setTimeout(
+          () => reject(new Error("Watch did not connect")),
+          10000,
+        ).unref(),
+      ),
+    ])
+    for (const minute of ["01", "12"]) {
+      history = {
+        ...device,
+        online: true,
+        onlineSince: `2026-01-02T10:${minute}:00Z`,
+      }
+      socket.send(JSON.stringify({ type: "tunnel.created", object: tunnel }))
+      await page
+        .getByText(`Online since: 2026-01-02 10:${minute} UTC`)
+        .first()
+        .waitFor({ timeout: 10000 })
+      history = { ...device, lastSeenAt: `2026-01-02T11:${minute}:00Z` }
+      socket.send(JSON.stringify({ type: "tunnel.deleted", object: tunnel }))
+      await page
+        .getByText(`Last seen at: 2026-01-02 11:${minute} UTC`)
+        .first()
+        .waitFor({ timeout: 10000 })
+    }
+  } finally {
+    await page.close()
+    setClientListStatus(401)
+  }
+}
+
 async function stop() {
   if (!child) return
   const process = child
@@ -306,6 +374,13 @@ try {
     name: "Camera",
   })
   assert.equal(personal.status, 201)
+  // Live presence works even when lifecycle webhooks are disabled.
+  const dashboard = await fetch(origin, {
+    headers: { Cookie: `next-auth.session-token=${sessions.alice}` },
+    signal: AbortSignal.timeout(10000),
+  })
+  assert.equal(dashboard.status, 200)
+  assert.match(await dashboard.text(), /Last seen time unavailable/)
   assert.equal(
     (
       await request(
@@ -425,6 +500,12 @@ try {
         { name: "next-auth.session-token", value: sessions.alice, url: origin },
       ])
       const page = await context.newPage()
+      await checkWatchTimestamps(
+        context,
+        origin,
+        personal.body.device,
+        setClientListStatus,
+      )
       const watchResponse = page.waitForResponse(
         (res) => new URL(res.url()).pathname === "/api/rstream/watch",
       )

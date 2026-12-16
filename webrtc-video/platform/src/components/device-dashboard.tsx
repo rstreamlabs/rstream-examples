@@ -28,6 +28,7 @@ import { type WatchPayload } from "@/lib/validations/device"
 import { useEffect } from "react"
 import { useMemo } from "react"
 import { useRstream } from "@rstreamlabs/react/hooks"
+import { useRef } from "react"
 import { useState } from "react"
 import { VideoPlayer } from "@/components/video-player"
 import { listDevicesResponseSchema } from "@/lib/validations/device"
@@ -43,6 +44,7 @@ type CreatedDevice = {
 }
 
 const OFFLINE_GRACE_MS = 2500
+const PRESENCE_REFRESH_MS = 1500
 
 export function DeviceDashboard({
   initialDevices,
@@ -111,16 +113,7 @@ export function DeviceDashboard({
     let timer: ReturnType<typeof setTimeout> | undefined
     const refresh = async () => {
       try {
-        const response = await fetch("/api/devices", {
-          cache: "no-store",
-          signal: AbortSignal.any([
-            controller.signal,
-            AbortSignal.timeout(15000),
-          ]),
-        })
-        const body = await responseJSON(response)
-        if (!response.ok) throw new Error(apiErrorSchema.parse(body).error)
-        const next = listDevicesResponseSchema.parse(body)
+        const next = await fetchInventory(controller.signal)
         if (!controller.signal.aborted) {
           setDevices(next.devices)
           setInventoryUnavailable(false)
@@ -141,6 +134,47 @@ export function DeviceDashboard({
       clearTimeout(timer)
     }
   }, [pollInventory])
+  // The watch carries live status. Only the server receives lifecycle timestamps.
+  const previousOnlineIds = useRef(onlineIds)
+  useEffect(() => {
+    if (!watch || previousOnlineIds.current === onlineIds) return
+    const previous = previousOnlineIds.current
+    previousOnlineIds.current = onlineIds
+    setDevices((current) =>
+      current.map((device) =>
+        previous.has(device.id) === onlineIds.has(device.id)
+          ? device
+          : { ...device, onlineSince: null, lastSeenAt: null },
+      ),
+    )
+    // Coalesce changes and give the webhook time to arrive. A failed metadata
+    // refresh must neither interrupt playback nor undo a local create/delete.
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      try {
+        const { devices } = await fetchInventory(controller.signal)
+        if (controller.signal.aborted) return
+        const byId = new Map(devices.map((device) => [device.id, device]))
+        setDevices((current) =>
+          current.map((device) => {
+            const next = byId.get(device.id)
+            if (!next || next.online !== onlineIds.has(device.id)) return device
+            return {
+              ...device,
+              onlineSince: next.online ? next.onlineSince : null,
+              lastSeenAt: next.onlineSince ? null : next.lastSeenAt,
+            }
+          }),
+        )
+      } catch {
+        // Timestamps are optional. Keep the live watch authoritative.
+      }
+    }, PRESENCE_REFRESH_MS)
+    return () => {
+      controller.abort()
+      clearTimeout(timer)
+    }
+  }, [watch, onlineIds])
   async function removeDevice(deviceId: string) {
     try {
       const response = await fetch(`/api/devices/${deviceId}`, {
@@ -683,7 +717,7 @@ function presenceLabel(device: DeviceWithStatus) {
   if (device.lastSeenAt) {
     return `Last seen at: ${formatUTCDateTime(device.lastSeenAt)}`
   }
-  return "Last seen at: never"
+  return "Last seen time unavailable"
 }
 
 function formatUTCDateTime(value: string) {
@@ -753,6 +787,16 @@ function producerSetupPrompt({
 
 function shellQuote(value: string) {
   return `'${value.replaceAll("'", "'\"'\"'")}'`
+}
+
+async function fetchInventory(signal: AbortSignal) {
+  const response = await fetch("/api/devices", {
+    cache: "no-store",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+  })
+  const body = await responseJSON(response)
+  if (!response.ok) throw new Error(apiErrorSchema.parse(body).error)
+  return listDevicesResponseSchema.parse(body)
 }
 
 async function fetchWatch() {

@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "./generated/fonts.css";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: oklch(0.965 0.012 95);
+  --color-card: oklch(0.975 0.012 95);
+  --color-foreground: oklch(0.18 0.01 85);
+  --color-muted-foreground: oklch(0.46 0.012 85);
+}
 
 @source "./*.html";
 @source "./*.ts";
@@ -9,8 +18,12 @@
   }
 
   body {
-    background: #f5f2e9;
-    color: #171512;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  p {
+    letter-spacing: -0.014em;
   }
 
   pre {

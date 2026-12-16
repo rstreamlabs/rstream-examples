@@ -2,7 +2,7 @@
   "name": "python-vision-inference-device",
   "private": true,
   "scripts": {
-    "build:css": "mkdir -p ./web/generated && tailwindcss -i ./web/input.css -o ./web/generated/app.css --minify",
+    "build:css": "mkdir -p ./web/generated && esbuild node_modules/@fontsource-variable/space-grotesk/index.css --bundle --loader:.woff2=dataurl --minify --outfile=./web/generated/fonts.css && tailwindcss -i ./web/input.css -o ./web/generated/app.css --minify",
     "build:js": "mkdir -p ./web/generated && esbuild ./web/app.ts --bundle --format=esm --target=es2022 --minify --outfile=./web/generated/app.js",
     "build": "npm run build:js && npm run build:css",
     "check:ts": "tsc --noEmit",
@@ -21,6 +21,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.0",
     "zod": "^4.6.7"
   }
 }

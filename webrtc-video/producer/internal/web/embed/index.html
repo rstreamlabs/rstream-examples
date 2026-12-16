@@ -7,17 +7,17 @@
     <link rel="stylesheet" href="/app.css" />
   </head>
 
-  <body class="text-[#171512]">
+  <body class="text-foreground">
     <div
       class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-8 sm:px-6 lg:px-10"
     >
-      <header class="border-b border-[#171512]/15 pb-8">
+      <header class="border-b border-foreground/15 pb-8">
         <div class="flex h-9 items-center justify-between gap-6">
           <a
             href="https://rstream.io"
             target="_blank"
             rel="noreferrer"
-            class="inline-flex items-center text-[#171512]"
+            class="inline-flex items-center text-foreground"
             aria-label="rstream"
           >
             <svg
@@ -50,15 +50,19 @@
           </a>
         </div>
         <div class="mt-10 max-w-4xl space-y-4">
-          <p class="text-xs font-medium uppercase text-[#6b665c]">
+          <p
+            class="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground"
+          >
             rstream tunnels · WebRTC · GStreamer
           </p>
           <h1
-            class="text-4xl font-semibold text-[#171512] sm:text-5xl lg:text-6xl"
+            class="text-4xl font-[465] tracking-[-0.06em] leading-[1.06] text-balance text-foreground sm:text-5xl lg:text-6xl"
           >
             Real-time video streaming using rstream tunnels.
           </h1>
-          <p class="max-w-3xl text-base leading-8 text-[#4f4a43] sm:text-lg">
+          <p
+            class="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg"
+          >
             This example runs a local GStreamer pipeline, serves the viewer UI,
             and exposes the whole flow through a single Go binary. WebRTC uses
             the rstream STUN/TURN service.
@@ -67,47 +71,47 @@
       </header>
       <main class="flex flex-1 flex-col gap-8 py-8">
         <section
-          class="rounded-lg border border-[#171512]/15 bg-[#f9f7ef]/80 p-4 sm:p-5"
+          class="rounded-lg border border-foreground/15 bg-card/80 p-4 sm:p-5"
         >
           <div id="quality-panel" hidden class="mb-4 space-y-2 text-sm">
             <label for="quality-select">Source quality</label>
             <select
               id="quality-select"
-              class="ml-3 rounded-md border border-[#171512]/20 bg-[#f5f2e9] px-3 py-2"
+              class="ml-3 rounded-md border border-foreground/20 bg-background px-3 py-2"
               disabled
             ></select>
-            <p class="text-xs text-[#6b665c]">
+            <p class="text-xs text-muted-foreground">
               Applies to all viewers. The source can reduce its bitrate when the
               uplink is congested.
             </p>
             <p
               id="quality-status"
               role="status"
-              class="text-xs text-[#6b665c]"
+              class="text-xs text-muted-foreground"
             ></p>
             <p
               id="quality-format"
               role="status"
               hidden
-              class="text-xs text-[#6b665c]"
+              class="text-xs text-muted-foreground"
             ></p>
           </div>
           <div
             id="video-stage"
-            class="relative overflow-hidden rounded-md border border-[#171512]/20 bg-[#f5f2e9]"
+            class="relative overflow-hidden rounded-md border border-foreground/20 bg-background"
           >
             <video
               id="video"
-              class="aspect-video h-full w-full bg-[#f5f2e9] object-cover"
+              class="aspect-video h-full w-full bg-background object-cover"
               autoplay
               muted
               playsinline
             ></video>
             <div
               id="video-overlay"
-              class="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#f5f2e9]/80 px-6 text-center"
+              class="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/80 px-6 text-center"
             >
-              <p class="max-w-xs text-sm leading-6 text-[#4f4a43]">
+              <p class="max-w-xs text-sm leading-6 text-muted-foreground">
                 Waiting for the WebRTC session to start
               </p>
             </div>
@@ -117,14 +121,14 @@
           >
             <button
               id="connect"
-              class="inline-flex w-full items-center justify-center rounded-md bg-[#171512] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2b2925] sm:w-auto"
+              class="inline-flex w-full items-center justify-center rounded-md bg-foreground px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2b2925] sm:w-auto"
               disabled
             >
               Start streaming
             </button>
             <button
               id="disconnect"
-              class="inline-flex w-full items-center justify-center rounded-md border border-[#171512]/20 bg-transparent px-5 py-3 text-sm font-semibold text-[#171512] transition hover:border-[#171512]/40 sm:w-auto"
+              class="inline-flex w-full items-center justify-center rounded-md border border-foreground/20 bg-transparent px-5 py-3 text-sm font-semibold text-foreground transition hover:border-foreground/40 sm:w-auto"
               disabled
             >
               Stop streaming
@@ -132,108 +136,112 @@
           </div>
         </section>
         <section
-          class="overflow-hidden rounded-lg border border-[#171512]/15 bg-[#f9f7ef]/75"
+          class="overflow-hidden rounded-lg border border-foreground/15 bg-card/75"
         >
           <div class="grid gap-0 md:grid-cols-2">
             <div
-              class="border-b border-[#171512]/15 px-5 py-5 md:border-b-0 md:border-r"
+              class="border-b border-foreground/15 px-5 py-5 md:border-b-0 md:border-r"
             >
-              <p class="text-xs font-medium uppercase text-[#6b665c]">
+              <p
+                class="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground"
+              >
                 Public URL
               </p>
               <p
                 id="public-url"
-                class="mt-3 overflow-x-auto whitespace-nowrap text-sm font-medium text-[#171512]"
+                class="mt-3 overflow-x-auto whitespace-nowrap text-sm font-medium text-foreground"
               >
                 Starting…
               </p>
-              <p class="mt-4 max-w-2xl text-sm leading-7 text-[#4f4a43]">
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
                 The browser page, the WHEP source, and the TURN bootstrap
                 endpoint share the same origin.
               </p>
               <div class="mt-5 flex flex-wrap gap-2">
                 <span
                   id="tunnel-auth"
-                  class="inline-flex rounded-md border border-[#171512]/15 bg-[#f5f2e9] px-3 py-1 text-xs text-[#171512]"
+                  class="inline-flex rounded-md border border-foreground/15 bg-background px-3 py-1 text-xs text-foreground"
                   >Auth: pending</span
                 >
                 <span
                   id="peer-status"
-                  class="inline-flex rounded-md border border-[#171512]/15 bg-[#f5f2e9] px-3 py-1 text-xs text-[#171512]"
+                  class="inline-flex rounded-md border border-foreground/15 bg-background px-3 py-1 text-xs text-foreground"
                   >Peer: idle</span
                 >
                 <span
                   id="ice-status"
-                  class="inline-flex rounded-md border border-[#171512]/15 bg-[#f5f2e9] px-3 py-1 text-xs text-[#171512]"
+                  class="inline-flex rounded-md border border-foreground/15 bg-background px-3 py-1 text-xs text-foreground"
                   >ICE: idle</span
                 >
               </div>
             </div>
             <div class="px-5 py-5">
-              <p class="text-xs font-medium uppercase text-[#6b665c]">
+              <p
+                class="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground"
+              >
                 Session
               </p>
-              <dl class="mt-4 grid gap-3 text-sm text-[#171512]">
+              <dl class="mt-4 grid gap-3 text-sm text-foreground">
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Viewer</dt>
-                  <dd id="viewer-id" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Viewer</dt>
+                  <dd id="viewer-id" class="font-medium text-foreground">
                     Pending
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Signaling</dt>
-                  <dd id="signaling-status" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Signaling</dt>
+                  <dd id="signaling-status" class="font-medium text-foreground">
                     Idle
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Playback</dt>
-                  <dd id="playback-status" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Playback</dt>
+                  <dd id="playback-status" class="font-medium text-foreground">
                     Idle
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Codec</dt>
-                  <dd id="codec-status" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Codec</dt>
+                  <dd id="codec-status" class="font-medium text-foreground">
                     -
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Recovery</dt>
-                  <dd id="recovery-status" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Recovery</dt>
+                  <dd id="recovery-status" class="font-medium text-foreground">
                     -
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Adaptive</dt>
-                  <dd id="adaptive-status" class="font-medium text-[#171512]">
+                  <dt class="text-muted-foreground">Adaptive</dt>
+                  <dd id="adaptive-status" class="font-medium text-foreground">
                     Off
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">TWCC target</dt>
+                  <dt class="text-muted-foreground">TWCC target</dt>
                   <dd
                     id="twcc-target-status"
-                    class="font-medium text-[#171512]"
+                    class="font-medium text-foreground"
                   >
                     -
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Encoder target</dt>
+                  <dt class="text-muted-foreground">Encoder target</dt>
                   <dd
                     id="encoder-target-status"
-                    class="font-medium text-[#171512]"
+                    class="font-medium text-foreground"
                   >
                     -
                   </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                  <dt class="text-[#6b665c]">Browser ICE path</dt>
+                  <dt class="text-muted-foreground">Browser ICE path</dt>
                   <dd>
                     <select
                       id="turn-policy"
-                      class="rounded-md border border-[#171512]/20 bg-[#f5f2e9] px-3 py-1 text-sm font-medium text-[#171512] outline-none transition"
+                      class="rounded-md border border-foreground/20 bg-background px-3 py-1 text-sm font-medium text-foreground outline-none transition"
                     >
                       <option value="auto">Auto</option>
                       <option value="direct">Direct</option>
@@ -244,33 +252,35 @@
               </dl>
             </div>
           </div>
-          <div class="border-t border-[#171512]/15">
+          <div class="border-t border-foreground/15">
             <div class="flex items-center justify-between gap-4 px-5 py-5">
               <div>
-                <p class="text-xs font-medium uppercase text-[#6b665c]">
+                <p
+                  class="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground"
+                >
                   Runtime log
                 </p>
-                <p class="mt-3 text-sm text-[#4f4a43]">
+                <p class="mt-3 text-sm text-muted-foreground">
                   WHEP, ICE, recovery, and playback events.
                 </p>
               </div>
               <button
                 id="clear-log"
-                class="rounded-md border border-[#171512]/20 px-3 py-1 text-xs font-medium text-[#171512] transition hover:border-[#171512]/40"
+                class="rounded-md border border-foreground/20 px-3 py-1 text-xs font-medium text-foreground transition hover:border-foreground/40"
               >
                 Clear
               </button>
             </div>
             <pre
               id="log"
-              class="max-h-[28rem] overflow-auto border-t border-[#171512]/15 bg-[#f5f2e9]/70 p-5 text-xs leading-6 text-[#171512]"
+              class="max-h-[28rem] overflow-auto border-t border-foreground/15 bg-background/70 p-5 text-xs leading-6 text-foreground"
             >
 No events yet.</pre>
           </div>
         </section>
       </main>
       <footer
-        class="flex flex-col gap-3 border-t border-[#171512]/15 pt-5 text-sm text-[#6b665c] lg:flex-row lg:items-center lg:justify-between"
+        class="flex flex-col gap-3 border-t border-foreground/15 pt-5 text-sm text-muted-foreground lg:flex-row lg:items-center lg:justify-between"
       >
         <div
           class="flex min-w-0 flex-col gap-1 lg:flex-row lg:items-center lg:gap-5"
@@ -284,7 +294,7 @@ No events yet.</pre>
             href="https://github.com/rstreamlabs/rstream-examples/tree/main/webrtc-video/producer"
             target="_blank"
             rel="noreferrer"
-            class="font-medium text-[#171512] transition hover:text-[#4f4a43]"
+            class="font-medium text-foreground transition hover:text-muted-foreground"
           >
             Browse source code
           </a>
@@ -292,7 +302,7 @@ No events yet.</pre>
             href="https://rstream.io/guides/build-device-to-browser-webrtc-streaming-with-rstream"
             target="_blank"
             rel="noreferrer"
-            class="font-medium text-[#171512] transition hover:text-[#4f4a43]"
+            class="font-medium text-foreground transition hover:text-muted-foreground"
           >
             Read the guide
           </a>
@@ -300,7 +310,7 @@ No events yet.</pre>
             href="https://rstream.io"
             target="_blank"
             rel="noreferrer"
-            class="font-medium text-[#171512] transition hover:text-[#4f4a43]"
+            class="font-medium text-foreground transition hover:text-muted-foreground"
           >
             Visit rstream.io
           </a>

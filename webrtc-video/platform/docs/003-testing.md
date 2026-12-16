@@ -24,6 +24,8 @@ organization's OAuth approval or SSO policy. It covers cross-account access,
 shared inventory, owner lock timeouts, nonmembers, watch-token scope, and the
 server-side prohibition on direct fallback.
 
+With `RSTREAM_DISCOVERY_BROWSER` set to the Chromium executable, the suite also simulates two connection cycles on the same dashboard. It checks that both timestamps update without a page reload. The test supplies watch events and device history locally.
+
 Build the pinned MediaMTX binary with `make -C ../distributor mediamtx` for the authorization and recording tests. Set its path for both checks.
 
 ```sh

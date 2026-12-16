@@ -52,10 +52,10 @@ export default async function Page() {
         </header>
         <section className="flex flex-1 items-center py-16">
           <div className="max-w-2xl space-y-6">
-            <p className="text-xs font-medium uppercase text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
               rstream tunnels · WebRTC · Next.js
             </p>
-            <h1 className="text-4xl font-semibold text-foreground sm:text-6xl">
+            <h1 className="text-4xl font-[465] tracking-[-0.06em] leading-[1.06] text-balance text-foreground sm:text-6xl">
               Next.js WebRTC video platform.
             </h1>
             <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
@@ -94,10 +94,10 @@ export default async function Page() {
           <SignOutButton />
         </div>
         <div className="mt-10 max-w-4xl space-y-4">
-          <p className="text-xs font-medium uppercase text-muted-foreground">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.045em] text-muted-foreground">
             rstream tunnels · WebRTC · Next.js
           </p>
-          <h1 className="text-4xl font-semibold text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-[465] tracking-[-0.06em] leading-[1.06] text-balance text-foreground sm:text-5xl lg:text-6xl">
             Next.js WebRTC video platform.
           </h1>
           <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
