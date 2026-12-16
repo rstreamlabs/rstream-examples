@@ -31,6 +31,12 @@ DEVICE_SECRET=dev_... \
 
 Once the device appears online in the dashboard, open its viewer and check that the H.264 test pattern plays. Stop the producer with Ctrl+C.
 
+## Choose when to deploy
+
+For a project connected to Vercel through Git, [the platform settings](../vercel.json) disable automatic deployments from `main`. Merging a change leaves the hosted demo on its current deployment.
+
+For a change that should run CI without creating a Vercel preview, use a branch such as `docs/no-preview-cleanup`. The [branch rule](https://vercel.com/docs/project-configuration/git-configuration#git.deploymentenabled) matches one prefix followed by `/no-preview-` and the topic. Other branches keep the project's normal preview behavior.
+
 ## Configure demo cleanup
 
 For public demos, `vercel.json` registers a weekly cleanup job.
