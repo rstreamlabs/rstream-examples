@@ -28,17 +28,18 @@ Open the logged `Public URL` and select **Start streaming**. A working session s
 
 ### Play on the same machine without rstream credentials
 
-After `make build`, create and run a temporary H.264 profile with tunnel publication and producer TURN disabled.
+From `webrtc-video/producer`, start the H.264 test pattern with the embedded viewer.
 
 ```sh
-local_config=$(mktemp)
-sed -e 's/^  enabled: true$/  enabled: false/' \
-    -e 's/^  useTurn: true$/  useTurn: false/' \
-    config.h264.yaml > "$local_config"
-./webrtc-video-producer -config "$local_config"
+make run-local
 ```
 
-Open `http://127.0.0.1:8080`, set **Browser ICE path** to **Direct**, and select **Start streaming**. Stop the producer with `Ctrl-C` and remove the temporary profile with `rm "$local_config"`.
+The command writes `.tmp/config.local.yaml` with tunnel publication and producer
+TURN disabled. It leaves `config.h264.yaml` unchanged.
+
+Open `http://127.0.0.1:8080`, set **Browser ICE path** to **Direct**, and select
+**Start streaming**. Expect the test pattern to play at 1280 × 720. Stop the
+producer with `Ctrl-C`.
 
 ## Choose a profile
 

@@ -3,6 +3,7 @@ package config
 import (
 	"math"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"runtime"
@@ -209,6 +210,21 @@ func TestReferenceConfigsAreValid(t *testing.T) {
 				t.Fatalf("expected %s to load cleanly, got %v", name, err)
 			}
 		})
+	}
+}
+
+func TestLocalPlaybackProfile(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "local viewer")
+	cmd := exec.CommandContext(t.Context(), "make", "-C", "../..", "local-config", "TMP_DIR="+dir)
+	if output, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("prepare local profile: %v\n%s", err, output)
+	}
+	cfg, err := Load(filepath.Join(dir, "config.local.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Server.Listen != "127.0.0.1:8080" || cfg.Tunnel.Enabled || cfg.WebRTC.UseTURN {
+		t.Fatal("local playback requires a loopback listener without a tunnel or TURN credentials")
 	}
 }
 

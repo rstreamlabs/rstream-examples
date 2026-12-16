@@ -39,7 +39,7 @@ else
 BUILD_PREREQS := check-build-tools css
 endif
 
-.PHONY: check-go check-c-compiler check-pkg-config check-gstreamer-dev check-npm check-build-tools check-web-tools css build build-provisioning build-no-web run run-local test test-race test-gcc-regression test-provisioning vet verify format check-format clean dist dist-linux-amd64 dist-linux-arm64
+.PHONY: check-go check-c-compiler check-pkg-config check-gstreamer-dev check-npm check-build-tools check-web-tools css build build-provisioning build-no-web run run-local local-config test test-race test-gcc-regression test-provisioning vet verify format check-format clean dist dist-linux-amd64 dist-linux-arm64
 
 check-go:
 	@command -v go >/dev/null 2>&1 || { \
@@ -105,10 +105,13 @@ build-no-web: build-provisioning
 run: ice-patch check-build-tools css
 	go run -modfile="$(ICE_MODFILE)" $(CMD) -config $(CONFIG) $(ARGS)
 
-run-local: ice-patch check-build-tools css
-	mkdir -p ./.tmp
-	sed 's/enabled: true/enabled: false/' ./config.h264.yaml > ./.tmp/config.local.yaml
-	go run -modfile="$(ICE_MODFILE)" $(CMD) -config ./.tmp/config.local.yaml
+local-config:
+	mkdir -p "$(TMP_DIR)"
+	sed -e 's/^  enabled: true$$/  enabled: false/' \
+	    -e 's/^  useTurn: true$$/  useTurn: false/' ./config.h264.yaml > "$(TMP_DIR)/config.local.yaml"
+
+run-local: build local-config
+	./$(APP) -config "$(TMP_DIR)/config.local.yaml"
 
 test: ice-patch check-build-tools css
 	npm run check:ts
