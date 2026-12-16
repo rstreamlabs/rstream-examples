@@ -1,7 +1,6 @@
 .DEFAULT_GOAL := build
 GO ?= go
 ICE_MODFILE := out/ice-patch/go.mod
-ICE_GOFLAGS = $(filter-out -modfile=%,$(GOFLAGS)) -modfile=$(abspath $(ICE_MODFILE))
 
 .PHONY: ice-patch test-ice-patch
 
@@ -22,23 +21,23 @@ build: ice-patch
 	$(GO) build -modfile=$(ICE_MODFILE) -trimpath -o $(BINARY) ./cmd/rstream-video-distributor
 
 test: ice-patch
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test ./...
+	$(GO) test -modfile="$(ICE_MODFILE)" ./...
 
 test-qualification-tools:
 	node --test qualification/fanout/render.test.mjs
 
 test-qualification-compile: ice-patch
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test -run '^$$' -tags='integration qualification' ./internal/bridge
+	$(GO) test -modfile="$(ICE_MODFILE)" -run '^$$' -tags='integration qualification' ./internal/bridge
 
 test-decoded-restarts: ice-patch
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test -race -tags=qualification -timeout=90s -count=1 ./internal/whipwhep -run '^TestICERestartDecodesH264ThroughTURN$$'
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test -race -tags=qualification -timeout=30s -count=1 ./internal/bridge -run '^TestH264ContinuityDecodesAfterLosingASlice$$'
+	$(GO) test -modfile="$(ICE_MODFILE)" -race -tags=qualification -timeout=90s -count=1 ./internal/whipwhep -run '^TestICERestartDecodesH264ThroughTURN$$'
+	$(GO) test -modfile="$(ICE_MODFILE)" -race -tags=qualification -timeout=30s -count=1 ./internal/bridge -run '^TestH264ContinuityDecodesAfterLosingASlice$$'
 
 test-race: ice-patch
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test -race ./...
+	$(GO) test -modfile="$(ICE_MODFILE)" -race ./...
 
 vet: ice-patch
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) vet ./...
+	$(GO) vet -modfile="$(ICE_MODFILE)" ./...
 
 format-check:
 	@test -z "$$($(GO) run mvdan.cc/gofumpt@v0.9.2 -l ./cmd ./internal ./mediamtx-build/testdata)"
@@ -46,7 +45,7 @@ format-check:
 verify: test-ice-patch format-check vet test test-qualification-tools test-qualification-compile test-decoded-restarts test-race build
 
 integration: ice-patch compose-check image-test
-	GOFLAGS="$(ICE_GOFLAGS)" $(GO) test -race -tags=integration ./internal/bridge
+	$(GO) test -modfile="$(ICE_MODFILE)" -race -tags=integration ./internal/bridge
 
 compose-check:
 	DISTRIBUTOR_ENV_FILE=distributor.env.example docker compose config --quiet

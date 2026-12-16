@@ -16,8 +16,7 @@ Install Python 3 for the local WebRTC integration suite. Build the pinned MediaM
 output_directory=$(mktemp -d)
 make mediamtx OUT="$output_directory"
 RSTREAM_MEDIAMTX_BINARY="$output_directory/mediamtx" \
-GOFLAGS="-modfile=$PWD/out/ice-patch/go.mod" \
-  go test -race -tags=integration ./internal/bridge
+  go test -modfile=out/ice-patch/go.mod -race -tags=integration ./internal/bridge
 ```
 
 `make test` prepares the patched Go module used by the integration command. The integration suite uses loopback traffic. With Docker and Compose, `make integration` also builds and smoke-tests the combined image. Set `RSTREAM_MEDIAMTX_BINARY` to the pinned executable above for that command too.

@@ -29,14 +29,14 @@ From `webrtc-video`, run `make -C distributor image` or
 
 1. Copy the shared `ice-patch/` directory next to your application directory,
    the sample's `ice-patch.sh`, and the Makefile's `ice-patch` prerequisite
-   and `-modfile`/`GOFLAGS` settings. Keep the reviewed patch and hashes together.
+   and `-modfile` settings. Keep the reviewed patch and hashes together.
    The helper is included in this repository and needs no SDK release.
 2. Run preparation from the application's Go module root, then compile and
    test using the generated module file:
 
    ```sh
    ./ice-patch.sh
-   GOFLAGS="-modfile=$PWD/out/ice-patch/go.mod" go test -race ./...
+   go test -modfile=out/ice-patch/go.mod -race ./...
    go build -modfile=out/ice-patch/go.mod -o out/application ./cmd/application
    ```
 

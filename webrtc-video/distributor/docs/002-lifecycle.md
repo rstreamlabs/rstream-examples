@@ -87,7 +87,7 @@ this to roughly twelve minutes of actual decoding, run:
 
 ```sh
 ./ice-patch.sh
-GOFLAGS="-modfile=$PWD/out/ice-patch/go.mod" RSTREAM_RESTART_PHASE_SECONDS=240 go test -race -tags=qualification \
+RSTREAM_RESTART_PHASE_SECONDS=240 go test -modfile=out/ice-patch/go.mod -race -tags=qualification \
   -timeout=15m -count=1 -v ./internal/whipwhep \
   -run '^TestICERestartDecodesH264ThroughTURN$'
 ```
