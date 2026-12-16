@@ -476,6 +476,15 @@ jobs:
           for element in appsink avdec_h264 h264parse videotestsrc x264enc; do
             gst-inspect-1.0 "$element" >/dev/null
           done
+      - name: Check both Go modules in a path with spaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          sample_dir="$RUNNER_TEMP/video samples"
+          mkdir -p "$sample_dir"
+          git archive HEAD webrtc-video/{ice-patch,producer,distributor,shared} | tar -x -C "$sample_dir"
+          make -C "$sample_dir/webrtc-video/producer" test-provisioning
+          make -C "$sample_dir/webrtc-video/distributor" test-qualification-compile
       - name: Test
         working-directory: webrtc-video/producer
         shell: bash
