@@ -296,3 +296,14 @@ For a production-style run after the database migrations, use `npm run build` an
 ## Run a producer
 
 Build and launch the device using the [platform quick start](../README.md#run-the-application). The provisioning profile uses H.264 with a 2–8 Mbit/s adaptive encoder, bounded pacing, NACK/RTX and one FlexFEC repair packet per five media packets. It admits one source session, owned by either the browser or the MediaMTX adapter. The producer receives a scoped tunnel token through the platform and serves the WHEP and control endpoints used by the dashboard.
+
+### Check direct playback
+
+With `VIDEO_DISTRIBUTOR=direct`, select the device in one browser tab. Check that the noise in the H.264 test pattern changes, open the full-page view and press Escape to return. Stop the producer, wait for the dashboard to show the device offline, then restart it with the same command. Playback should resume without a page reload.
+
+If the device is online but video does not start, compare the `POST /whep` response in the browser's Network panel with the producer log.
+
+- **400 and `required WHEP transport features were not negotiated: flexfec`**. The browser and producer could not agree on FlexFEC. Try desktop Chrome. Some Firefox builds offer H.264 without FlexFEC.
+- **503 and `WHEP session capacity exhausted`**. The [default profile](../../producer/config.provisioning.h264.yaml) allows one viewer. Close any other viewer tab. After a reload, let the dashboard retry while the producer releases the previous session.
+
+If FlexFEC is the only missing feature and you can accept less protection against packet loss, copy the profile and set only `webrtc.interceptors.flexFEC` to `false`. Keep `web.whep.requireConfiguredFeatures` enabled. Restart the producer with `-config` pointing to the copy and repeat the playback check. To restore FlexFEC, restart with the original profile.
