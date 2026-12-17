@@ -135,6 +135,8 @@ The disposable Firefox profile permits loopback ICE, selects the local loopback
 interface and disables address obfuscation for this same-machine fixture. User
 browser profiles are untouched. A failed connection is reported as a failed
 qualification; successful layout checks alone do not establish media playback.
+
+The synthetic source does not test negotiation with the Go producer. Before a demo, [check direct playback](000-setup.md#check-direct-playback) with the actual producer profile and browser build.
 For a separate Linux Firefox test host, set `RSTREAM_FIREFOX_WS_ENDPOINT` to
 an owned Playwright browser endpoint with the same Playwright version as the
 platform lockfile. `RSTREAM_ACCESS_TEST_PORT` optionally fixes the application's

@@ -4,6 +4,8 @@ Publish a video device through rstream and let its owner watch from a signed-in 
 
 ## Run the application
 
+For your first direct stream, open one viewer tab in desktop Chrome. The [H.264 producer profile](../producer/config.provisioning.h264.yaml) requires the browser to negotiate FlexFEC for packet recovery. [Check direct playback](docs/000-setup.md#check-direct-playback) in the browser you plan to use for a demo.
+
 Use Node.js 24 with npm, a dedicated PostgreSQL database and a GitHub OAuth application with callback `http://localhost:3000/api/auth/callback/github`. Use a hosted project that permits token-authenticated HTTP publication and managed TURN. Create a server-side [application credential with the required project permissions](docs/000-setup.md#rstream-project-setup). The producer needs the [Go and GStreamer toolchain](../producer/docs/000-build.md#requirements).
 
 From the root of the examples checkout, enter the platform directory and create its environment file from the template.
