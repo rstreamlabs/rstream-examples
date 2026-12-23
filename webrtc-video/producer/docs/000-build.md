@@ -80,12 +80,16 @@ Copying a camera YAML file alone does not add its capture plugin to the binary.
 
 Copy the static executable to the matching Linux architecture. If a profile adds a new GStreamer element, include its plugin in [the static toolchain build](../build-gstreamer-static-linux.sh) before packaging it.
 
-The packaged sources are GStreamer 1.28.9, libaom 3.15.3 and the immutable x264
-commit recorded in that script. Both release archives are verified with SHA-256
-before compilation. A custom Docker `GST_VERSION` or `AOM_VERSION` build argument
-also requires its corresponding `GST_SHA256` or `AOM_SHA256`; `X264_GIT_REF`
-accepts a full commit hash. These pins identify the media sources, not a claim
-that every external Alpine package or generated binary is bit-for-bit reproducible.
+The static build pins [GStreamer 1.28.9](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/3ced45da096032bdac8e0922faa492a079c3180e),
+libaom 3.15.3 and an x264 commit. It fetches the GStreamer archive by commit
+from the project’s GitHub mirror and verifies both archives with SHA-256
+before extraction. If a checksum changes, compare the archive contents with
+the upstream release commit before updating the pin.
+
+When overriding `GST_VERSION` or `AOM_VERSION`, provide the matching
+`GST_SHA256` or `AOM_SHA256`. For other GStreamer versions, the build
+uses the release tag on GitLab. Use a full commit hash for `X264_GIT_REF`.
+Alpine packages and generated binaries can vary between builds.
 
 ## Troubleshooting
 

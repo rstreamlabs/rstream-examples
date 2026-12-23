@@ -20,8 +20,14 @@ for version in "${GST_VERSION}" "${AOM_VERSION}"; do
   printf '%s\n' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || fail "invalid source version: ${version}"
 done
 case "${GST_VERSION}" in
-  1.28.9) GST_SHA256="${GST_SHA256:-0fdecabb02f170b78251f7b9f1b5092073f52e70ba06c92df53fe36745041db6}" ;;
-  *) : "${GST_SHA256:?provide GST_SHA256 when overriding GST_VERSION}" ;;
+  1.28.9)
+    GST_SOURCE_URL="https://github.com/GStreamer/gstreamer/archive/3ced45da096032bdac8e0922faa492a079c3180e.tar.gz"
+    GST_SHA256="${GST_SHA256:-ba8467a473bd9bcf2bb2b20c6283d0396036454c6bc7227f03461b25b70d0dd3}"
+    ;;
+  *)
+    : "${GST_SHA256:?provide GST_SHA256 when overriding GST_VERSION}"
+    GST_SOURCE_URL="https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/${GST_VERSION}/gstreamer-${GST_VERSION}.tar.gz"
+    ;;
 esac
 case "${AOM_VERSION}" in
   3.15.3) AOM_SHA256="${AOM_SHA256:-12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04}" ;;
@@ -51,9 +57,11 @@ download_verified() {
 
 # Verify both archives before executing any downloaded build scripts.
 download_verified "https://storage.googleapis.com/aom-releases/libaom-${AOM_VERSION}.tar.gz" "${AOM_SOURCE_ARCHIVE}" "${AOM_SHA256}"
-download_verified "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/${GST_VERSION}/gstreamer-${GST_VERSION}.tar.gz" "${GST_SOURCE_ARCHIVE}" "${GST_SHA256}"
+download_verified "${GST_SOURCE_URL}" "${GST_SOURCE_ARCHIVE}" "${GST_SHA256}"
 tar -xzf "${AOM_SOURCE_ARCHIVE}" -C "${work_dir}"
-tar -xzf "${GST_SOURCE_ARCHIVE}" -C "${work_dir}"
+# The archive root can contain either the commit ID or the release tag.
+mkdir "${GST_SOURCE_DIR}"
+tar -xzf "${GST_SOURCE_ARCHIVE}" -C "${GST_SOURCE_DIR}" --strip-components=1
 
 export PKG_CONFIG_PATH="${PKG_CONFIG_PATH_PREFIX}${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
