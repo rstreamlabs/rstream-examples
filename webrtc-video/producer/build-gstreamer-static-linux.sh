@@ -20,7 +20,7 @@ for version in "${GST_VERSION}" "${AOM_VERSION}"; do
   printf '%s\n' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || fail "invalid source version: ${version}"
 done
 case "${GST_VERSION}" in
-  1.28.9) GST_SHA256="${GST_SHA256:-0fdecabb02f170b78251f7b9f1b5092073f52e70ba06c92df53fe36745041db6}" ;;
+  1.28.9) GST_SHA256="${GST_SHA256:-ba8467a473bd9bcf2bb2b20c6283d0396036454c6bc7227f03461b25b70d0dd3}" ;;
   *) : "${GST_SHA256:?provide GST_SHA256 when overriding GST_VERSION}" ;;
 esac
 case "${AOM_VERSION}" in
@@ -53,7 +53,9 @@ download_verified() {
 download_verified "https://storage.googleapis.com/aom-releases/libaom-${AOM_VERSION}.tar.gz" "${AOM_SOURCE_ARCHIVE}" "${AOM_SHA256}"
 download_verified "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/${GST_VERSION}/gstreamer-${GST_VERSION}.tar.gz" "${GST_SOURCE_ARCHIVE}" "${GST_SHA256}"
 tar -xzf "${AOM_SOURCE_ARCHIVE}" -C "${work_dir}"
-tar -xzf "${GST_SOURCE_ARCHIVE}" -C "${work_dir}"
+# GitLab can name the archive root after the resolved commit or the tag.
+mkdir "${GST_SOURCE_DIR}"
+tar -xzf "${GST_SOURCE_ARCHIVE}" -C "${GST_SOURCE_DIR}" --strip-components=1
 
 export PKG_CONFIG_PATH="${PKG_CONFIG_PATH_PREFIX}${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
