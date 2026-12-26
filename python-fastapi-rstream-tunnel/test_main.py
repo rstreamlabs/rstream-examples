@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import asyncio
 import unittest
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi import FastAPI
@@ -14,7 +15,20 @@ class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):
             with self.subTest(failure=failure):
                 await self.check_exit_path(failure)
 
-    async def check_exit_path(self, failure):
+    async def test_guests_never_fall_back_to_public_access(self):
+        with patch.object(rstream.Client, "from_env") as connect:
+            with patch("sys.argv", ["main.py", "--private", "--guest-email", "a@example.org"]):
+                with self.assertRaises(SystemExit):
+                    await main.main()
+            with patch("sys.argv", ["main.py", "--guest-email", "a@example.org"]):
+                with patch.object(main, "rstream", SimpleNamespace(Client=rstream.Client)):
+                    with self.assertRaises(SystemExit):
+                        await main.main()
+            connect.assert_not_called()
+        if hasattr(rstream, "GuestAccess"):
+            await self.check_exit_path("none", guest=True)
+
+    async def check_exit_path(self, failure, guest=False):
         events = []
 
         @asynccontextmanager
@@ -59,7 +73,7 @@ class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):
             patch.object(main, "app", app),
             patch.object(rstream.Client, "from_env", return_value=client),
             patch.object(rstream.asgi, "serve", side_effect=serve),
-            patch("sys.argv", ["main.py"]),
+            patch("sys.argv", ["main.py", "--guest-email", "a@example.org"] if guest else ["main.py"]),
         ):
             if failure == "none":
                 await main.main()
@@ -67,6 +81,10 @@ class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):
                 expected = asyncio.CancelledError if failure == "cancel" else RuntimeError
                 with self.assertRaises(expected):
                     await main.main()
+        if guest:
+            auth = control.create_tunnel.call_args.kwargs["auth"]
+            self.assertEqual(auth.guest.emails, ("a@example.org",))
+            self.assertFalse(auth.token)
         self.assertEqual(events, ["startup", "connect"] + ([] if failure == "connect" else ["serve"]) + ["shutdown"])
         self.assertFalse(app.state.ready)
         client.__aexit__.assert_awaited_once()

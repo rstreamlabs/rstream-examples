@@ -73,6 +73,21 @@ using bounded retry. Ctrl+C stops the running server. Remove the temporary GitHu
 testing. For an application
 that keeps its existing HTTP listener, use [CLI forwarding](https://rstream.io/guides/expose-a-local-nextjs-app-with-rstream#add-a-cli-tunnel-sidecar-to-an-existing-app).
 
+## Invite a reviewer
+
+Use a runtime build with guest support and a project offering email codes.
+The current public lockfile predates this option. With an older SDK or an
+incompatible Engine the server refuses to share the preview.
+
+```sh
+RSTREAM_TUNNEL_GUEST_EMAIL=reviewer@example.org npm run dev:tunnel
+```
+
+Use a mailbox the reviewer can open. The browser asks for the email address
+and a code before serving the app. A GitHub webhook cannot complete this
+browser step. Run this preview separately from webhook delivery. Stop with
+Ctrl+C. For a different reviewer, restart with the new address.
+
 ## Choose stable access
 
 Use `RSTREAM_TUNNEL_HOSTNAME` for a hostname already assigned to the
@@ -81,18 +96,19 @@ browsers need Next.js development assets through it. For a self-hosted
 production process, run `npm run build` and then `npm run start:tunnel`
 with the same configuration.
 
-| Variable                                                                 | Purpose                                                                            |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `RSTREAM_CONFIG`, `RSTREAM_CONTEXT`                                      | Select the runtime's CLI-compatible configuration.                                 |
-| `RSTREAM_TUNNEL_NAME`                                                    | Tunnel name. Defaults to `nextjs-preview`.                                         |
-| `RSTREAM_TUNNEL_HOSTNAME`                                                | Request a stable hostname configured for the project.                              |
-| `RSTREAM_TUNNEL_LABELS`                                                  | Comma-separated `key=value` labels.                                                |
-| `RSTREAM_TUNNEL_TOKEN_AUTH`, `RSTREAM_TUNNEL_RSTREAM_AUTH`               | Request the corresponding caller authentication policy using `1`, `true` or `yes`. |
-| `RSTREAM_TUNNEL_RECONNECT_INITIAL_MS`, `RSTREAM_TUNNEL_RECONNECT_MAX_MS` | Initial and maximum retry delay. Defaults to 1000 and 30000 ms.                    |
-| `PORT`                                                                   | Next.js server port setting. Defaults to 3000.                                     |
-| `NEXT_ALLOWED_DEV_ORIGINS`                                               | Comma-separated hostnames allowed to request Next.js development assets.           |
-| `GITHUB_WEBHOOK_SECRET`                                                  | Shared signing secret used by the webhook receiver.                                |
-| `WEBHOOK_DATA_DIR`                                                       | Directory where the sample stores webhook deliveries. Defaults to `.data`.         |
+| Variable                                                                 | Purpose                                                                                 |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `RSTREAM_CONFIG`, `RSTREAM_CONTEXT`                                      | Select the runtime's CLI-compatible configuration.                                      |
+| `RSTREAM_TUNNEL_NAME`                                                    | Tunnel name. Defaults to `nextjs-preview`.                                              |
+| `RSTREAM_TUNNEL_HOSTNAME`                                                | Request a stable hostname configured for the project.                                   |
+| `RSTREAM_TUNNEL_LABELS`                                                  | Comma-separated `key=value` labels.                                                     |
+| `RSTREAM_TUNNEL_GUEST_EMAIL`                                             | One email recipient. Incompatible with rstream auth. Token auth allows a separate path. |
+| `RSTREAM_TUNNEL_TOKEN_AUTH`, `RSTREAM_TUNNEL_RSTREAM_AUTH`               | Request the corresponding caller authentication policy using `1`, `true` or `yes`.      |
+| `RSTREAM_TUNNEL_RECONNECT_INITIAL_MS`, `RSTREAM_TUNNEL_RECONNECT_MAX_MS` | Initial and maximum retry delay. Defaults to 1000 and 30000 ms.                         |
+| `PORT`                                                                   | Next.js server port setting. Defaults to 3000.                                          |
+| `NEXT_ALLOWED_DEV_ORIGINS`                                               | Comma-separated hostnames allowed to request Next.js development assets.                |
+| `GITHUB_WEBHOOK_SECRET`                                                  | Shared signing secret used by the webhook receiver.                                     |
+| `WEBHOOK_DATA_DIR`                                                       | Directory where the sample stores webhook deliveries. Defaults to `.data`.              |
 
 `npm run verify` runs the type check, local webhook smoke test, production
 build and dependency audit.

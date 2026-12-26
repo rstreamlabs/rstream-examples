@@ -2,6 +2,7 @@ export interface ServerConfig {
   labels: Record<string, string>;
   port: number;
   tunnel: {
+    guestEmail?: string;
     hostname?: string;
     name: string;
     reconnectInitialDelayMs: number;
@@ -14,6 +15,14 @@ export interface ServerConfig {
 export function loadServerConfig(): ServerConfig {
   if (process.env.VERCEL) {
     throw new Error("Run the rstream tunnel server outside Vercel runtimes");
+  }
+  const guestEmail = process.env.RSTREAM_TUNNEL_GUEST_EMAIL;
+  const rstreamAuth = booleanEnv("RSTREAM_TUNNEL_RSTREAM_AUTH");
+  if (
+    guestEmail !== undefined &&
+    (rstreamAuth || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail))
+  ) {
+    throw new Error("Use one guest email address without rstream auth");
   }
   return {
     labels: parseLabels(process.env.RSTREAM_TUNNEL_LABELS),
@@ -33,10 +42,27 @@ export function loadServerConfig(): ServerConfig {
         1,
         300_000,
       ),
-      rstreamAuth: booleanEnv("RSTREAM_TUNNEL_RSTREAM_AUTH"),
+      guestEmail,
+      rstreamAuth,
       tokenAuth: booleanEnv("RSTREAM_TUNNEL_TOKEN_AUTH"),
     },
   };
+}
+
+export function guestOptions(email: string | undefined, details: unknown) {
+  if (email === undefined) return {};
+  if (
+    !details ||
+    typeof details !== "object" ||
+    !("guestMethods" in details) ||
+    !Array.isArray(details.guestMethods) ||
+    !details.guestMethods.includes("email")
+  ) {
+    throw new Error(
+      "This preview requires a runtime and Engine that support guest email",
+    );
+  }
+  return { auth: { rstream: false, guest: { emails: [email] } } };
 }
 
 function parseLabels(value: string | undefined): Record<string, string> {

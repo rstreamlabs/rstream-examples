@@ -49,7 +49,16 @@ async def main() -> None:
         action="store_true",
         help="require an rstream token at the edge of the published endpoint",
     )
+    parser.add_argument("--guest-email", action="append", help="allow a visitor by email code (repeatable)")
     args = parser.parse_args()
+    auth = rstream.TunnelAuth(token=True) if args.token_auth else None
+    if args.guest_email is not None:
+        if args.private:
+            parser.error("--guest-email requires a published HTTP endpoint")
+        if not hasattr(rstream, "GuestAccess"):
+            parser.error("install an rstream SDK with guest access support")
+        guest = rstream.GuestAccess(emails=tuple(args.guest_email))
+        auth = rstream.TunnelAuth(guest=guest, token=args.token_auth)
     if args.private and args.token_auth:
         parser.error("--token-auth applies to published endpoints only")
     async with (
@@ -72,7 +81,7 @@ async def main() -> None:
                 protocol="http",
                 http_version="http/1.1",
                 publish=True,
-                auth=rstream.TunnelAuth(token=True) if args.token_auth else None,
+                auth=auth,
                 labels={"app": "python-fastapi-demo"},
             )
             print("Forwarding address:", tunnel.forwarding_address, flush=True)
