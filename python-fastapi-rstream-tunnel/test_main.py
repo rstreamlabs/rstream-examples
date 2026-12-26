@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import asyncio
 import unittest
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi import FastAPI
@@ -20,8 +21,7 @@ class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):
                 with self.assertRaises(SystemExit):
                     await main.main()
             with patch("sys.argv", ["main.py", "--guest-email", "a@example.org"]):
-                with patch.object(rstream, "GuestAccess", create=True):
-                    del rstream.GuestAccess
+                with patch.object(main, "rstream", SimpleNamespace(Client=rstream.Client)):
                     with self.assertRaises(SystemExit):
                         await main.main()
             connect.assert_not_called()
