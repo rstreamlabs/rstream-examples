@@ -1,0 +1,57 @@
+# rstream application examples
+
+> rstream tunnels connect applications across private networks. An application or its forwarding agent connects outbound to the Engine. A published tunnel has a public address. With a private tunnel, an authorized client dials the service by name or tunnel ID.
+
+Each application has its own working directory, prerequisites and verification steps. Choose the integration that fits the client. FastAPI can receive requests directly in the application process. A standard PostgreSQL client expects a TCP port, so the example provides a local relay.
+
+## Run an example
+
+- [Choose a hosted project, a self-hosted Engine or a local test fixture](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/docs/000-running-examples.md)
+- [Verify the application and its connection](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/docs/001-testing.md)
+
+## Serve HTTP from application code
+
+- [FastAPI over ASGI without a local listening port](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/python-fastapi-rstream-tunnel/README.md)
+- [Boost.Beast HTTP sessions on C++ tunnel sockets with Boost.Asio](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/cpp-beast-rstream-tunnel/README.md)
+- [Preview a Next.js application and receive signed webhooks](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/nextjs-rstream-preview/README.md)
+
+## Connect a client to an existing service
+
+A local adapter can give a standard client a loopback address. Run the adapter where the client can reach it. In a container, loopback belongs to the container's network namespace.
+
+- [Connect PostgreSQL clients through a private tunnel](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/private-postgres-access/README.md)
+- [Publish Grafana while keeping Prometheus on the host and the Compose network](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/homelab-rstream/README.md)
+- [Connect OpenSSH to a published TCP endpoint](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/published-tcp-ssh/README.md)
+- [Restrict egress destinations for HTTP CONNECT and MASQUE CONNECT-UDP over HTTP/3](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/private-masque-egress-gateway/README.md)
+
+## Give an agent access to a private MCP server
+
+Start with the runtime that sends the HTTP request. If a hosted client accepts only public URLs, check whether the provider offers a private connector before choosing this approach. The server still decides which tools the caller may use.
+
+- [MCP over Streamable HTTP with a loopback adapter or an embedded Python transport](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/skills/rstream-private-mcp/SKILL.md)
+
+## Stream adaptive real-time video from a robot
+
+In a direct WebRTC session, the browser supplies congestion feedback. When several operators share a camera uplink through the MediaMTX adapter, the adapter supplies that feedback. Congestion between MediaMTX and one viewer can cause that viewer to lose frames while the source bitrate stays unchanged.
+
+- [Choose direct WebRTC delivery or distribution through MediaMTX](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/README.md)
+- [Run the adaptive H.264 test pattern and compare the bandwidth estimate with the encoder target](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/producer/README.md)
+- [Trace Pion congestion feedback to the GStreamer encoder](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/skills/rstream-robot-video/SKILL.md)
+- [Configure TWCC, GCC and encoder bitrate limits](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/producer/docs/001-configuration.md)
+- [Compare the adaptive ingest adapter with fixed pacing on native MediaMTX pull](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/distributor/docs/000-profiles.md)
+- [Provision devices and authorize viewers in Next.js](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/platform/README.md)
+- [Measure the sender's response to changes in bandwidth and packet loss](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/producer/qualification/adaptive-streaming/README.md)
+- [Check source sessions as viewers join and leave](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/distributor/docs/004-testing.md)
+
+## Send encoded media between two processes
+
+A byte stream preserves order. For live RTP, the example also covers best-effort datagrams on an Engine that supports them.
+
+- [Carry a GStreamer test pattern over a private byte stream or RTP datagrams](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/netcat-media-streaming/README.md)
+
+## Distribute inference across machines
+
+The application chooses a worker. In the vision example, the device sends frames over a private tunnel. In the chat example, the worker serves a token-protected HTTPS endpoint.
+
+- [Run YOLO inference on private workers and check what happens when a worker leaves](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/python-vision-inference/README.md)
+- [Select a model worker and stream its response to a Next.js chat application](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/private-llm-mesh/README.md)
