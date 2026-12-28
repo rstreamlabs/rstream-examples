@@ -14,13 +14,13 @@
     "smoke:local": "node scripts/smoke-local.mjs",
     "start:tunnel": "NODE_ENV=production tsx src/server/rstream-next-server.ts",
     "start": "next start",
-    "test": "npm run clean && npm run typecheck && npm run smoke:local",
+    "test": "npm run clean && npm run typecheck && tsx --test scripts/guest.test.ts && npm run smoke:local",
     "typecheck": "tsc --noEmit",
     "verify": "npm run test && npm run build && npm run audit"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "5.3.0",
-    "@rstreamlabs/runtime": "0.10.9",
+    "@rstreamlabs/runtime": "0.11.0",
     "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

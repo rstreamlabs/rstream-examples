@@ -106,6 +106,26 @@ curl -i -H "Authorization: Bearer $CALLER_TOKEN" "${TUNNEL_URL%/}/items/42"
 
 In PowerShell, set `$TUNNEL_URL` to the printed address without a trailing slash. Use `curl.exe -i "$TUNNEL_URL/items/42"` for the first check, assign the same `rstream token create` command to `$CALLER_TOKEN`, then add `-H "Authorization: Bearer $CALLER_TOKEN"` to the request. Stop the server with Ctrl+C when finished.
 
+## Invite a reviewer
+
+Use a Pro or Enterprise project in the [guest access pilot](https://rstream.io/docs/tunnels/http-tunnels/authentication)
+and Python SDK 0.10.0 or later. Use a published HTTP tunnel. Private
+tunnels do not accept guest options. Replace the example address with the
+reviewer's email address.
+
+```sh
+make run ARGS="--guest-email reviewer@example.org"
+```
+
+Open `/items/42` on the printed `Forwarding address` in a private browser
+window. Enter the invited address and the code from the email in that
+window. Expect `{"item_id":42,"source":"rstream tunnel"}`.
+
+Repeat `--guest-email` for another recipient. To let a script call the same
+URL, add `--token-auth` to `ARGS` and follow the [caller token example](#require-caller-authentication)
+with the new address. An authorized token skips the email prompt. A rejected
+token fails the request even with an active guest session. Stop with Ctrl+C.
+
 ## Dial the private service
 
 Use a hosted project with private tunnels (Pro or Enterprise), or a direct Engine that supports private bytestreams. The owner creates a private tunnel named `python-fastapi-demo`. Start it

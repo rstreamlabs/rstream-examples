@@ -1,15 +1,13 @@
 {
   "repository": "rstreamlabs/rstream-js",
-  "source": "70f4d47117e17eaf25d7a40501f4f5cba7bdcc61",
-  "runId": 49071728876,
-  "artifactId": 16657859419,
-  "artifactDigest": "sha256:67c04d867c0fa0ee4cbbac66aab79d41a593227752f501de2abed916dcbc8714",
+  "source": "d0d84ce327f7ccbeaff57016a0ae4cb9aca4ea2a",
+  "runId": 52065200775,
+  "artifactId": 17958372081,
+  "artifactDigest": "sha256:ebb327db0a6bb134feb95c7c69b838db5a5c63b3561803fdeb5ee82a16911d0d",
   "packages": {
-    "@rstreamlabs/react": "2.1.6",
-    "@rstreamlabs/rstream": "3.13.0",
-    "@rstreamlabs/runtime": "0.10.9",
-    "@rstreamlabs/terminal-ui": "0.1.4",
-    "@rstreamlabs/tunnels": "4.2.0",
-    "@rstreamlabs/webtty": "1.12.4"
+    "@rstreamlabs/react": "2.1.8",
+    "@rstreamlabs/rstream": "3.14.0",
+    "@rstreamlabs/runtime": "0.11.0",
+    "@rstreamlabs/tunnels": "4.3.0"
   }
 }

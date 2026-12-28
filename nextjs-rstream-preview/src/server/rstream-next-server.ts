@@ -1,5 +1,5 @@
 import { Client } from "@rstreamlabs/runtime";
-import { loadServerConfig } from "./env";
+import { guestOptions, loadServerConfig } from "./env";
 import http from "node:http";
 import next from "next";
 
@@ -78,6 +78,7 @@ async function serveOnce(): Promise<void> {
   try {
     // Create one published HTTP tunnel and serve Next.js directly through it.
     const tunnel = await ctrl.createTunnel({
+      ...guestOptions(config.tunnel.guestEmail, ctrl.serverDetails()),
       hostname: config.tunnel.hostname,
       httpVersion: "http/1.1",
       labels: config.labels,
@@ -88,6 +89,13 @@ async function serveOnce(): Promise<void> {
       tokenAuth: config.tunnel.tokenAuth,
     });
     try {
+      const properties = tunnel.properties();
+      if (
+        config.tunnel.guestEmail &&
+        (!("guestAuth" in properties) || properties.guestAuth !== "email")
+      ) {
+        throw new Error("The Engine did not confirm guest access");
+      }
       console.log(`Public URL: ${await tunnel.forwardingAddress()}`);
       // tunnel.serve adapts the rstream tunnel listener to the Node HTTP server.
       await tunnel.serve(server, { signal: shutdown.signal });
