@@ -108,18 +108,23 @@ In PowerShell, set `$TUNNEL_URL` to the printed address without a trailing slash
 
 ## Invite a reviewer
 
-With a guest-capable SDK and an Engine advertising email codes, replace
-the address below with a mailbox available to the reviewer.
+Use a Pro or Enterprise project in the [guest access pilot](https://rstream.io/docs/tunnels/http-tunnels/authentication)
+and Python SDK 0.10.0 or later. Use a published HTTP tunnel. Private
+tunnels do not accept guest options. Replace the example address with the
+reviewer's email address.
 
 ```sh
 make run ARGS="--guest-email reviewer@example.org"
 ```
 
-Open the forwarding address in a browser. Enter the address and the code
-received by email to reach the JSON response. Repeat `--guest-email` for
-a second visitor. Adding `--token-auth` gives authorized callers a separate
-path. Private tunnels reject guest options. An unsupported SDK or Engine
-stops the example before serving requests. Stop the process with Ctrl+C.
+Open `/items/42` on the printed `Forwarding address` in a private browser
+window. Enter the invited address and the code from the email in that
+window. Expect `{"item_id":42,"source":"rstream tunnel"}`.
+
+Repeat `--guest-email` for another recipient. To let a script call the same
+URL, add `--token-auth` to `ARGS` and follow the [caller token example](#require-caller-authentication)
+with the new address. An authorized token skips the email prompt. A rejected
+token fails the request even with an active guest session. Stop with Ctrl+C.
 
 ## Dial the private service
 

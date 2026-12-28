@@ -1,0 +1,5 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "rstream application examples",
+  "description": "rstream tunnels connect applications and devices across private networks. These examples cover FastAPI, Boost.Beast, private PostgreSQL access, MASQUE CONNECT-UDP and distributed inference. The private MCP guide covers Streamable HTTP with a local adapter or an embedded Python transport. The adaptive real-time video producer uses WebRTC congestion feedback to adjust the GStreamer encoder for a direct browser session or a shared stream through MediaMTX."
+}

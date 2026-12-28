@@ -5,6 +5,29 @@ From the root of the checkout, choose an application in the
 commands and expected result. The [Next.js preview](../nextjs-rstream-preview/README.md)
 has a loopback path you can try before configuring rstream.
 
+## Stream live video and distribute inference
+
+For live video, start with the [adaptive WebRTC producer](../webrtc-video/producer/README.md#inspect-adaptive-bitrate-locally).
+The local test pattern shows how receiver feedback affects the GStreamer
+encoder. To share the feed over one device uplink, compare the
+[direct and MediaMTX profiles](../webrtc-video/distributor/docs/000-profiles.md).
+
+For [distributed inference](../python-vision-inference/README.md), the device
+sends frames to a worker over a private tunnel and receives detections in
+return. The browser connects to a separate HTTPS viewer on the device.
+
+## Call a private MCP tool from an agent
+
+For [MCP over Streamable HTTP](../skills/rstream-private-mcp/SKILL.md),
+start the service before the client. With an existing HTTP server, run
+the adapter where the MCP client can reach its loopback port. If neither
+application can listen, the Python example uses ASGI on the server and
+a custom HTTP transport on the client.
+
+Both examples read a simulated temperature. Check the result of the
+tool call as well as the list of tools. A server may list a tool and
+still deny a particular caller permission to use it.
+
 ## Choose how the example connects
 
 | Where it runs | What to configure |

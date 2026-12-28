@@ -1,6 +1,8 @@
 # On-demand WebRTC distribution
 
-Serve several browser viewers over one device uplink. On the first request for a device, MediaMTX starts a Go adapter. The adapter obtains scoped credentials from the Next.js platform, pulls and repairs the producer's WHEP stream, and publishes H.264 into MediaMTX. Each viewer gets its own downstream session from the shared rendition.
+The distributor shares a live WebRTC stream among several browsers over one device uplink. With [adaptive bitrate](../producer/README.md#inspect-adaptive-bitrate-locally) enabled, the producer adjusts its encoder to the connection between the device and the Go adapter. Each browser has a separate connection to MediaMTX and receives the same encoded video.
+
+On the first request for a device, MediaMTX starts the adapter. The adapter obtains scoped credentials from the Next.js platform, pulls and repairs the producer's WHEP stream, and publishes H.264 into MediaMTX. The adapter’s [Pion interceptors](internal/media/factory.go) send transport feedback to the producer. Packet loss on one viewer’s connection to MediaMTX does not directly reduce the bitrate at the source.
 
 ## Run with the platform
 

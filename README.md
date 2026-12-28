@@ -1,9 +1,9 @@
 # rstream application examples
 
-rstream connects services and devices through outbound tunnels. This
-repository shows where that connection fits in an application, from
-serving one HTTP handler to routing requests across a private worker pool
-or distributing live video.
+Applications and devices use outbound rstream tunnels to publish an
+endpoint or reach a private service. These examples show how to serve
+HTTP requests, distribute inference across a pool of workers and adapt
+a live video stream to the available bandwidth.
 
 Get the source with Git.
 
@@ -31,7 +31,14 @@ hosted project, a direct Engine and local fixtures.
 | [Homelab services](homelab-rstream) | Publish Grafana while keeping Prometheus accessible only from the host and the Compose network. |
 | [Private PostgreSQL](private-postgres-access) | Connect standard database tools through a local relay and a private tunnel. |
 | [SSH over TCP](published-tcp-ssh) | Reach an SSH server via a published TCP address using public-key authentication. |
-| [Private egress gateway](private-masque-egress-gateway) | Route TCP or UDP through an authenticated gateway with explicit destination policy. |
+| [Private egress gateway](private-masque-egress-gateway) | Relay TCP with HTTP CONNECT and UDP with MASQUE CONNECT-UDP over HTTP/3. Restrict which destinations the gateway can reach. |
+
+## Connect an agent to a private MCP server
+
+For Streamable HTTP, the choice of transport depends on where the MCP
+client runs. The [private MCP guide](skills/rstream-private-mcp/SKILL.md)
+covers a local adapter for an existing server and a Python integration
+that runs without a listening port in either application.
 
 ## Connect workers and media sources
 
@@ -39,7 +46,7 @@ hosted project, a direct Engine and local fixtures.
 | --- | --- |
 | [Private LLM mesh](private-llm-mesh) | Stream inference from a local-model worker, then discover and route across a pool. |
 | [Vision inference](python-vision-inference) | Send frames to private inference workers and render detections at the edge. |
-| [WebRTC video](webrtc-video) | View a camera stream in a browser and add a distributor for more viewers. |
+| [Adaptive real-time video streaming](webrtc-video) | Adjust the encoder to the available uplink. Connect a browser directly or distribute one WebRTC stream through MediaMTX. |
 | [Netcat media](netcat-media-streaming) | Deliver GStreamer or FFmpeg media over rstream streams and datagrams. |
 
 ## Contributing and security

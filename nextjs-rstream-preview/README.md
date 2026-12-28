@@ -75,18 +75,22 @@ that keeps its existing HTTP listener, use [CLI forwarding](https://rstream.io/g
 
 ## Invite a reviewer
 
-Use a runtime build with guest support and a project offering email codes.
-The current public lockfile predates this option. With an older SDK or an
-incompatible Engine the server refuses to share the preview.
+Use a Pro or Enterprise project in the [guest access pilot](https://rstream.io/docs/tunnels/http-tunnels/authentication)
+that allows published HTTP tunnels. Stop the previous preview with Ctrl+C.
+Leave `RSTREAM_TUNNEL_RSTREAM_AUTH` unset and replace the example address
+with the reviewer's email address.
 
 ```sh
 RSTREAM_TUNNEL_GUEST_EMAIL=reviewer@example.org npm run dev:tunnel
 ```
 
-Use a mailbox the reviewer can open. The browser asks for the email address
-and a code before serving the app. A GitHub webhook cannot complete this
-browser step. Run this preview separately from webhook delivery. Stop with
-Ctrl+C. For a different reviewer, restart with the new address.
+Open the printed `Public URL` in a private browser window. Enter the invited
+address, then enter the code from the email in the same window. Expect the
+preview and webhook inbox. Use disposable content and run webhook delivery
+separately. GitHub cannot complete the email prompt.
+
+To invite someone else, stop the preview with Ctrl+C and restart it with
+the new address.
 
 ## Choose stable access
 

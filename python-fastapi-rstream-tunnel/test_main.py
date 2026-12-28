@@ -25,8 +25,9 @@ class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):
                     with self.assertRaises(SystemExit):
                         await main.main()
             connect.assert_not_called()
-        if hasattr(rstream, "GuestAccess"):
-            await self.check_exit_path("none", guest=True)
+
+    async def test_published_tunnel_uses_the_invited_email(self):
+        await self.check_exit_path("none", guest=True)
 
     async def check_exit_path(self, failure, guest=False):
         events = []
