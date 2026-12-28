@@ -21,7 +21,9 @@ The native pull profile in this example uses fixed source pacing. Choose the ada
 
 ## Check the active encoder
 
-The [GStreamer controller](https://github.com/rstreamlabs/rstream-examples/blob/b07e2ac4367277aa6085724cc3ffdc8f854206f3/webrtc-video/producer/internal/media/gstreamer.go#L593-L655) writes `bitrate` on `x264enc` and `target-bitrate` on `av1enc`. For a hardware encoder, check that the driver and the running pipeline accept bitrate changes and that the producer has a controller for that element. Check the resulting encoded byte rate under load.
+The producer currently adjusts the bitrate of two software encoders. Its [GStreamer controller](https://github.com/rstreamlabs/rstream-examples/blob/b07e2ac4367277aa6085724cc3ffdc8f854206f3/webrtc-video/producer/internal/media/gstreamer.go#L593-L655) sets `bitrate` on `x264enc` and `target-bitrate` on `av1enc`, both in kbit/s.
+
+To use a hardware encoder in adaptive mode, add support for that element to the controller and [profile validation](https://github.com/rstreamlabs/rstream-examples/blob/a54877159701ddbdc243533cc45f727a8012307d/webrtc-video/producer/internal/config/config.go#L435-L441). Check that the driver accepts a new target while the pipeline is running, then measure whether the encoded byte rate follows it under load.
 
 The [local playback check](https://github.com/rstreamlabs/rstream-examples/tree/main/webrtc-video/producer#play-on-the-same-machine-without-rstream-credentials) uses a fixed-rate H.264 test pattern. It can negotiate TWCC while keeping the encoder at a fixed target.
 
@@ -33,6 +35,7 @@ On an isolated test link, reduce capacity and restore it while the video is play
 
 - If the bandwidth estimate falls but the encoder target holds, check the selected profile, the controller thresholds and the minimum bitrate. The adaptive H.264 test pattern has a 2 Mbit/s floor.
 - If the target falls but the link remains saturated, compare the encoded byte rate with the traffic leaving the pacer, including retransmissions and repair packets.
+- If an AV1 stream meets its bitrate target but the frame rate collapses, check the [quantizer range](https://github.com/rstreamlabs/rstream-examples/blob/main/webrtc-video/producer/docs/001-configuration.md#codecs-and-media-pipelines). The supplied profiles set `min-quantizer=0 max-quantizer=63`. With both bounds at zero, `av1enc` can drop frames to meet the target when frame dropping is enabled.
 - For a shared feed, repeat the test on one viewer's connection while observing a second viewer. Record which connection was constrained and whether the encoder on the robot responded.
 
 For latency measurements, the [qualification harness](https://github.com/rstreamlabs/rstream-examples/blob/main/webrtc-video/producer/qualification/adaptive-streaming/README.md#optional-pixel-based-latency-measurement) embeds a timestamp in the picture before encoding. The producer and browser must share a Linux monotonic clock. The measurement ends at the browser’s expected composition time and excludes camera exposure and display scanout. Report freezes separately, since a stalled image gets older while no new samples arrive.

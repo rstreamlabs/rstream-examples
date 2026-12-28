@@ -65,9 +65,14 @@ service keeps listening on its own host.
 ### Select a service or a single registration
 
 A new connection by name can reach a replacement that registers as
-`lab-mcp`. Restrict who may register that name. For access tied to a
-single registration, use its tunnel ID in the adapter URL. A replacement
-with a different ID requires a new address.
+`lab-mcp`. Restrict who may register that name.
+
+To reach only the current registration, have the operator look up its
+`id` with `rstream tunnel list -o json`. In the adapter command, replace
+`-R rstrm://lab-mcp` with `-R rstrm://<tunnel-id>`, substituting that ID.
+The MCP client still calls `http://127.0.0.1:18221/mcp`. If the service
+registers again with a different ID, the adapter can no longer reach it
+until the operator selects the new ID.
 
 On a managed project, match the [credential restrictions](https://rstream.io/docs/security/fine-grained-tokens)
 to the intended scope. Choosing an address alone imposes no restriction
