@@ -22,3 +22,4 @@ Install the [producer build dependencies](producer/docs/000-build.md#requirement
 | Add a separate distributor host                                   | [Distributor setup](distributor/docs/001-setup.md)                                                                                    |
 | Enable recent recordings, distribution metrics or source controls | [Platform media capabilities](platform/docs/002-media.md)                                                                             |
 | Exercise network impairment, recovery and fan-out                 | [Producer qualification](producer/qualification/adaptive-streaming/README.md), [Distributor testing](distributor/docs/004-testing.md) |
+| Diagnose adaptive bitrate on a robot uplink                       | [Agent skill for direct and distributed video](../skills/rstream-robot-video/SKILL.md)                                                |
