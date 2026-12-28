@@ -33,6 +33,13 @@ hosted project, a direct Engine and local fixtures.
 | [SSH over TCP](published-tcp-ssh) | Reach an SSH server via a published TCP address using public-key authentication. |
 | [Private egress gateway](private-masque-egress-gateway) | Relay TCP with HTTP CONNECT and UDP with MASQUE CONNECT-UDP over HTTP/3. Restrict which destinations the gateway can reach. |
 
+## Connect an agent to a private MCP server
+
+For Streamable HTTP, the choice of transport depends on where the MCP
+client runs. The [private MCP guide](skills/rstream-private-mcp/SKILL.md)
+covers a local adapter for an existing server and a Python integration
+that runs without a listening port in either application.
+
 ## Connect workers and media sources
 
 | Example | What you can run |
