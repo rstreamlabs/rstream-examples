@@ -16,6 +16,18 @@ For [distributed inference](../python-vision-inference/README.md), the device
 sends frames to a worker over a private tunnel and receives detections in
 return. The browser connects to a separate HTTPS viewer on the device.
 
+## Call a private MCP tool from an agent
+
+For [MCP over Streamable HTTP](../skills/rstream-private-mcp/SKILL.md),
+start the service before the client. With an existing HTTP server, run
+the adapter where the MCP client can reach its loopback port. If neither
+application can listen, the Python example uses ASGI on the server and
+a custom HTTP transport on the client.
+
+Both examples read a simulated temperature. Check the result of the
+tool call as well as the list of tools. A server may list a tool and
+still deny a particular caller permission to use it.
+
 ## Choose how the example connects
 
 | Where it runs | What to configure |
