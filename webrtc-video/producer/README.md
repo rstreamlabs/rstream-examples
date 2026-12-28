@@ -1,6 +1,6 @@
 # WebRTC video producer
 
-Run a Go producer that encodes a test pattern with GStreamer, serves a browser viewer and publishes its WHEP endpoint through rstream.
+The Go producer streams adaptive real-time video over WebRTC. With [adaptive bitrate](#inspect-adaptive-bitrate-locally) enabled, Pion estimates the available bandwidth from receiver feedback and the producer adjusts the GStreamer encoder while it runs. The quick start uses a fixed bitrate to check playback first.
 
 ## Quick start
 
@@ -41,6 +41,36 @@ Open `http://127.0.0.1:8080`, set **Browser ICE path** to **Direct**, and select
 **Start streaming**. Expect the test pattern to play at 1280 × 720. Stop the
 producer with `Ctrl-C`.
 
+### Inspect adaptive bitrate locally
+
+Install the [build dependencies](docs/000-build.md#requirements) and make sure port 8080 is available.
+From `webrtc-video/producer`, make a local copy of
+the [adaptive H.264 profile](config.test-pattern.h264.twcc-gcc.yaml) and disable
+tunnel publication and TURN for this run.
+
+```sh
+make build
+mkdir -p .tmp
+sed -e '/^tunnel:$/,/^[^ ]/s/^  enabled: true$/  enabled: false/' \
+    -e 's/^  useTurn: true$/  useTurn: false/' \
+    config.test-pattern.h264.twcc-gcc.yaml > .tmp/adaptive.local.yaml
+./webrtc-video-producer -config .tmp/adaptive.local.yaml
+```
+
+Open `http://127.0.0.1:8080`, set **Browser ICE path** to **Direct** and select
+**Start streaming**. Compare **TWCC target** with **Encoder target**.
+The first is an estimate of the available bitrate. The second is the rate
+requested from the encoder after the controller applies its bounds and
+update thresholds. This profile has a 2 Mbit/s minimum. If the estimate
+falls below it, the encoded video can exceed the capacity of the link.
+
+Keep the test pattern for this check. The profile allows anonymous viewing.
+Review the [access settings](docs/001-configuration.md#tunnel-publication-and-authentication) before publishing a camera feed.
+
+Local playback checks the feedback path. To observe a reduction in bandwidth
+and subsequent recovery, use the [network testing guide](docs/003-network-testing.md).
+Stop the producer with `Ctrl-C`.
+
 ## Choose a profile
 
 | Profile                                                                       | Result                                                                 |
@@ -58,4 +88,4 @@ See [Producer configuration](docs/001-configuration.md) for the full camera and 
 
 `make test` checks the viewer types and runs the Go tests. Use the [build guide](docs/000-build.md) for full verification, the no-viewer build and static Linux packaging. For capture and signaling internals, see [Producer architecture](docs/002-architecture.md). For a reproducible degraded-link experiment, see [Media path testing](docs/003-network-testing.md) and the [qualification suite](qualification/adaptive-streaming/README.md).
 
-Follow the [device-to-browser walkthrough](https://rstream.io/guides/build-device-to-browser-webrtc-streaming-with-rstream) for the SDK and media path in context.
+The [adaptive real-time video guide](https://rstream.io/guides/build-device-to-browser-webrtc-streaming-with-rstream) covers signaling, media delivery and the choice between a direct session and a shared feed.

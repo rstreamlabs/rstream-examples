@@ -1,14 +1,21 @@
 # Adaptive real-time WebRTC video
 
-Stream a remote device to a browser. The Go producer captures and encodes with GStreamer, handles congestion feedback and retransmission, and publishes WebRTC signaling through an outbound rstream tunnel. ICE establishes the media path directly or through TURN.
+The [video producer](producer/README.md) streams adaptive real-time video over WebRTC. On a robot with a variable uplink, the producer can adjust the GStreamer encoder’s bitrate as the available bandwidth changes. Which connection drives that adjustment depends on how you distribute the video.
+
+In a direct session, the operator’s browser reports packet arrivals to the producer. To share a single uplink among several operators, use the [Go adapter](distributor/README.md). It reports packet arrivals to the producer and forwards the stream to MediaMTX. Each browser has its own connection to MediaMTX. If the picture freezes for just one operator, check that connection before reducing the bitrate on the robot.
+
+In the [adaptive H.264 profile](producer/config.test-pattern.h264.twcc-gcc.yaml), [Pion interceptors](producer/internal/webrtc/api.go) feed transport-wide congestion control (TWCC) reports to the Google Congestion Control (GCC) estimator. The estimate sets a target for the encoder within the configured bitrate range.
+
+When you publish the viewer through rstream, the HTTP tunnel carries the viewer and WebRTC signaling. ICE selects the media path, which can include a TURN relay.
 
 | If you want to                               | Start here                                                             | First result                                                           |
 | -------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Inspect adaptive bitrate on a test pattern    | [Local profile](producer/README.md#inspect-adaptive-bitrate-locally)    | Compare the bandwidth estimate with the encoder target.                 |
 | Stream a device to a browser                 | [Producer quick start](producer/README.md#quick-start)                 | The embedded viewer plays a 720p H.264 test pattern from the producer. |
 | Give signed-in users access to their devices | [Platform quick start](platform/README.md#run-the-application)         | A provisioned device comes online and plays in the Next.js dashboard.  |
 | Serve several viewers over one device uplink | [Distributor quick start](distributor/README.md#run-with-the-platform) | Two browser sessions view one device through MediaMTX.                 |
 
-The producer owns capture, encoding, congestion response and source metrics in all three paths. The platform owns authentication, device inventory and scoped credentials. MediaMTX distributes one rendition through independent downstream sessions. The adapter and native-pull options have different repair and source-control features. See [distribution profiles](distributor/docs/000-profiles.md).
+The platform handles authentication, device inventory and scoped credentials. MediaMTX distributes one rendition over independent viewer sessions. The [native pull profile](distributor/docs/000-profiles.md) uses fixed source pacing. Use the adapter for adaptive ingest.
 
 ## Build and test both Go components
 

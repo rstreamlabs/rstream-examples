@@ -1,6 +1,12 @@
 # Producer configuration
 
-Return to the [producer overview](../README.md) for the application path. Run commands from `webrtc-video/producer`, unless a step changes directory.
+The WebRTC producer can stream at a fixed bitrate or adjust the GStreamer
+encoder as the available bandwidth changes. Both modes can negotiate TWCC.
+To see the encoder respond to congestion feedback, use the
+[adaptive H.264 profile](../README.md#inspect-adaptive-bitrate-locally)
+and compare the bandwidth estimate with the encoder target.
+
+Run commands from `webrtc-video/producer`, unless a step changes directory.
 
 | Task | Where to start |
 | --- | --- |
@@ -476,7 +482,17 @@ real target network rather than treating the reference ratio as universal.
 
 `webrtc.adaptive` controls encoder bitrate adaptation. The current backend is `twcc-gcc`.
 
-TWCC is Transport-Wide Congestion Control feedback from the browser. GCC is Google Congestion Control. The sample uses Pion's TWCC/GCC path with a pinned fork for feedback accounting and bounded recovery. The application then applies bounded bitrate updates to the active `x264enc` or `av1enc` instance.
+The receiver reports packet arrival times through Transport-Wide Congestion
+Control (TWCC) feedback. Pion’s Google Congestion Control (GCC) estimator
+uses that feedback to estimate the available bitrate. The producer uses a
+pinned fork for feedback accounting and bounded recovery.
+
+If you replace the camera source, keep the GStreamer element named
+`encoder`. The [encoder controller](../internal/media/gstreamer.go) sets
+`bitrate` on `x264enc` and `target-bitrate` on `av1enc`, in kbit/s.
+Using a hardware encoder instead requires a controller for that element
+and a corresponding change to the [profile validation](../internal/config/config.go).
+Check that the encoder applies the new target while the pipeline is running.
 
 The configured minimum is applied to both the encoder controller and the RTP
 pacer. Pion's public send-side minimum bounds its delay controller, while its
