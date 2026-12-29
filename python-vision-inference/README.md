@@ -1,6 +1,8 @@
 # Python vision inference over rstream
 
-Run a video source and a YOLO worker on one laptop, then open a browser to see tracked detections over the video. The same two commands can run on separate machines later. The device captures and displays the video and discovers workers through rstream. Each worker runs inference and returns detections over a private tunnel. The device publishes a separate HTTPS viewer at the edge. Both processes connect outbound and need no local inbound port.
+The camera device sends frames to a YOLO worker over a private rstream tunnel. If the connection fails, the device can switch to another worker in the pool. Tracking stays on the device, which serves the video and detections to a browser through a separate HTTPS tunnel.
+
+Start with the device and one worker on a laptop. The same commands work on separate machines. Both processes connect outbound, so neither machine needs an inbound port.
 
 ## Before you start
 
@@ -56,11 +58,12 @@ The default viewer URL gives anyone who can reach it access to the video and the
 
 1. In a third terminal in the example directory, start a second worker with `make run-worker PYTHON=python3.13 ARGS="--name vision-second --device cpu"`.
 2. Wait for both workers to appear, then stop the worker serving the device. The video continues while detection reconnects. Confirm the active worker changes and detections resume.
-3. Restart the stopped worker and verify it rejoins the pool. Click a worker in the pool to pin detection to it. If it disappears, the device uses another worker until the pinned worker returns.
+3. Restart the worker you stopped. It should reappear in the pool, while the other worker continues to process frames.
+4. Click the worker that just rejoined the pool to pin detection to it. Stop it, wait for detections to resume on the other worker, then restart it. This time the device switches back to the pinned worker once it is available.
 
 Switch detection off in the UI to check that the video plays without the overlay. To finish, stop the device and both workers with Ctrl+C in their respective terminals.
 
-If a worker is missing, run `rstream tunnel list --filter 'status=online,labels.role=inference'` with the same context used by the device. Confirm the worker is online in that project or on that engine. Check the worker terminal for model download, warmup, or registration errors. An empty pool still allows video playback.
+If a worker is missing from the viewer, run `rstream tunnel list --filter 'status=online,labels.role=inference'` with the same context used by the device. Confirm the worker is online in that project or on that engine. If the worker is online but missing from the viewer and both processes started together, restart the device after the worker reports ready. If the worker is offline, check its terminal for model download, warmup, or registration errors. An empty pool still allows video playback.
 
 ## Choose credentials and deployment
 
@@ -93,7 +96,15 @@ Pass flags to the appropriate Make target with `ARGS`, for example `make run-dev
 
 ## How the sample works
 
-The device lists and watches tunnels labeled `role=inference`. The tunnel labels describe the worker's model, accelerator, and engine region. Each worker session starts with a `hello` that advertises its input size, codecs, and current load. Automatic routing uses rendezvous hashing to pick up to two candidates, probes them concurrently, and prefers the lower active-session count divided by capacity. Equal normalized load is resolved by session establishment time.
+### Worker selection and failover
+
+The device chooses a worker when it opens an inference session. It sends subsequent frames to that worker over the same connection. In automatic mode, a change in the pool alone does not interrupt a healthy session. See [`inference_loop`](https://github.com/rstreamlabs/rstream-examples/blob/3dc6a5e28f6ea2038a59179f71a067474a25fd21/python-vision-inference/device/device.py#L778-L838) in [the device application](device/device.py) for the selection and reconnection logic.
+
+The device lists and watches tunnels labeled `role=inference`. Labels describe each worker's model, accelerator, and engine region. In automatic mode, `DeviceState.select_candidates` uses rendezvous hashing to select up to two candidates. If there are two candidates, the device opens both connections concurrently. Each worker replies with a `hello` message that includes its input size, codecs, active sessions, and session limit.
+
+Workers can have different session limits. The `_candidate_score` function compares the fraction of each worker's capacity in use (`active_sessions / max_sessions`) and prefers the lower value. If both workers report the same load, the device keeps the connection that took less time to establish.
+
+### Frame delivery and tracking
 
 The device resizes each input for the worker's model before encoding, with up to two frames in flight. When inference is slower than capture, the device sends the newest available frame and drops older ones from the inference path. Worker results echo the frame ID. The device measures round-trip time on its own monotonic clock and uses the worker's reported inference duration to estimate the remaining network time. A display buffer aligns detections with the corresponding video frame. ByteTrack state stays on the device, so tracking can continue across worker changes.
 

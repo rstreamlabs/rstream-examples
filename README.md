@@ -45,7 +45,7 @@ that runs without a listening port in either application.
 | Example | What you can run |
 | --- | --- |
 | [Private LLM mesh](private-llm-mesh/README.md) | Stream inference from a local-model worker, then discover and route across a pool. |
-| [Vision inference](python-vision-inference/README.md) | Send frames to private inference workers and render detections at the edge. |
+| [Vision inference](python-vision-inference/README.md) | Run YOLO on private workers and see how the camera switches workers if a connection fails. |
 | [Adaptive real-time video streaming](webrtc-video/README.md) | Stream a robot camera directly to a browser or share one feed through MediaMTX. [Check which connection controls the encoder bitrate](skills/rstream-robot-video/SKILL.md). |
 | [Netcat media](netcat-media-streaming/README.md) | Deliver GStreamer or FFmpeg media over rstream streams and datagrams. |
 
