@@ -39,6 +39,7 @@ In a direct WebRTC session, the browser supplies congestion feedback. When sever
 - [Trace Pion congestion feedback to the GStreamer encoder](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/skills/rstream-robot-video/SKILL.md)
 - [Configure TWCC, GCC and encoder bitrate limits](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/producer/docs/001-configuration.md)
 - [Compare the adaptive ingest adapter with fixed pacing on native MediaMTX pull](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/distributor/docs/000-profiles.md)
+- [Measure a robot's uplink and distinguish packet repair from MediaMTX distribution](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/distributor/docs/003-observability.md)
 - [Provision devices and authorize viewers in Next.js](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/platform/README.md)
 - [Measure the sender's response to changes in bandwidth and packet loss](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/producer/qualification/adaptive-streaming/README.md)
 - [Check source sessions as viewers join and leave](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/webrtc-video/distributor/docs/004-testing.md)

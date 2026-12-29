@@ -27,6 +27,40 @@ stop the on-demand process before its retry log can run. The
 current on-demand process deliberately does not open a second metrics listener
 per device.
 
+## Measure traffic leaving the robot
+
+With the adapter and MediaMTX on the far side of the robot's uplink, one
+adaptive stream crosses the link. The adapter handles packet recovery before
+publishing to MediaMTX. A repair packet can therefore use uplink capacity
+without adding a packet to the stream that MediaMTX distributes.
+
+To size the link, measure at the robot. To check how many copies the server
+sends, measure at MediaMTX. Collect both sets of counters over the same period.
+
+1. Identify the interface carrying WebRTC media. Check the selected ICE pair
+   and the route to the peer or TURN relay. The signaling connection can take
+   a different route. On Linux, sample
+   [`/sys/class/net/<interface>/statistics/tx_bytes`](https://docs.kernel.org/networking/statistics.html#sysfs).
+   Record a baseline with the camera idle. The interface also carries other
+   traffic, including any telemetry sent over that link.
+2. Open one viewer, let the encoder settle, then add viewers on the same path.
+   For each steady interval, divide the change in each byte counter by the
+   elapsed seconds and multiply by eight for bits per second. Discard intervals
+   that span a counter reset or a change of publisher.
+3. Compare `paths_inbound_bytes` and `paths_outbound_bytes` with
+   `paths_readers` for that path. As readers join, the server sends more
+   copies of the same rendition. If traffic at the robot also rises, check
+   the encoder target and the [producer counters](../../producer/docs/001-configuration.md#producer-metrics).
+   The `kind` label on `rstream_video_producer_pacer_sent_bytes_total`
+   separates primary packets, retransmissions and FlexFEC repair packets.
+   These bytes are already part of the traffic measured at the interface.
+
+After the last reader leaves, the source can still be sending video. The
+[bundled configuration](../mediamtx.yml) keeps the on-demand process alive
+for five seconds (`runOnDemandCloseAfter`). A reader who returns during that
+interval can reuse the stream. To measure idle traffic, wait for the producer
+session to close and check that the interface rate returns to its baseline.
+
 ## Optional session associations
 
 To associate downstream readers with a source session, the host can expose

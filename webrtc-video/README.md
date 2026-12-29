@@ -27,6 +27,7 @@ Install the [producer build dependencies](producer/docs/000-build.md#requirement
 | Choose a capture source, codec or adaptation policy               | [Producer configuration](producer/docs/001-configuration.md)                                                                          |
 | Set up organization access or discover existing devices           | [Platform setup](platform/docs/000-setup.md)                                                                                          |
 | Add a separate distributor host                                   | [Distributor setup](distributor/docs/001-setup.md)                                                                                    |
+| Measure uplink traffic as operators join or leave                 | [Device and MediaMTX counters](distributor/docs/003-observability.md#measure-traffic-leaving-the-robot)                                |
 | Enable recent recordings, distribution metrics or source controls | [Platform media capabilities](platform/docs/002-media.md)                                                                             |
 | Exercise network impairment, recovery and fan-out                 | [Producer qualification](producer/qualification/adaptive-streaming/README.md), [Distributor testing](distributor/docs/004-testing.md) |
 | Diagnose adaptive bitrate on a robot uplink                       | [Agent skill for direct and distributed video](../skills/rstream-robot-video/SKILL.md)                                                |
