@@ -52,7 +52,7 @@ A byte stream preserves order. For live RTP, the example also covers best-effort
 
 ## Distribute inference across machines
 
-The application chooses a worker. In the vision example, the device sends frames over a private tunnel. In the chat example, the worker serves a token-protected HTTPS endpoint.
+In the vision example, the camera sends frames to one private YOLO worker per session. The `inference_loop` function in `python-vision-inference/device/device.py` selects a worker and handles failover. In the chat example, the worker serves a token-protected HTTPS endpoint.
 
 - [Run YOLO inference on private workers and check what happens when a worker leaves](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/python-vision-inference/README.md)
 - [Select a model worker and stream its response to a Next.js chat application](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/private-llm-mesh/README.md)
