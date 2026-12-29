@@ -5,8 +5,27 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi import FastAPI
+import dial_client
 import main
 import rstream
+
+
+class PrivateClientTest(unittest.IsolatedAsyncioTestCase):
+    async def test_empty_stream_is_not_a_successful_http_exchange(self):
+        stream = MagicMock()
+        stream.drain = AsyncMock()
+        stream.read = AsyncMock(return_value=b"")
+        stream.__aenter__.return_value = stream
+        client = MagicMock()
+        client.__aenter__.return_value = client
+        client.dial = AsyncMock(return_value=stream)
+        with (
+            patch.object(rstream.Client, "from_env", return_value=client),
+            patch("sys.argv", ["dial_client.py", "--name", "reports"]),
+            self.assertRaisesRegex(SystemExit, "No HTTP response"),
+        ):
+            await dial_client.main()
+        client.dial.assert_awaited_once_with("reports")
 
 
 class ApplicationLifecycleTest(unittest.IsolatedAsyncioTestCase):

@@ -34,6 +34,11 @@ async def main() -> None:
         response = bytearray()
         while chunk := await stream.read(4096):
             response.extend(chunk)
+        if not response:
+            raise SystemExit(
+                "No HTTP response. Check that the server is running and both "
+                "commands use the same tunnel name."
+            )
         print(response.decode(errors="replace"))
 
 
