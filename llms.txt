@@ -26,8 +26,9 @@ A local adapter can give a standard client a loopback address. Run the adapter w
 
 ## Give an agent access to a private MCP server
 
-Start with the runtime that sends the HTTP request. If a hosted client accepts only public URLs, check whether the provider offers a private connector before choosing this approach. The server still decides which tools the caller may use.
+Check which process launches a command or makes HTTP requests. A hosted client that only accepts public URLs needs a different route, such as a private connector supported by its provider.
 
+- [Connect a local stdio client to a private Go MCP server without a listening TCP port](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/private-mcp-stdio/README.md)
 - [MCP over Streamable HTTP with a loopback adapter or an embedded Python transport](https://raw.githubusercontent.com/rstreamlabs/rstream-examples/main/skills/rstream-private-mcp/SKILL.md)
 
 ## Stream adaptive real-time video from a robot

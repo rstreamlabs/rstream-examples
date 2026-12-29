@@ -35,6 +35,10 @@ hosted project, a direct Engine and local fixtures.
 
 ## Connect an agent to a private MCP server
 
+For a client that starts a local command, the [stdio example](private-mcp-stdio/README.md)
+connects to a Go application on a private device. The client can read a
+battery measurement and its timestamp without HTTP or a remote shell.
+
 For Streamable HTTP, the choice of transport depends on where the MCP
 client runs. The [private MCP guide](skills/rstream-private-mcp/SKILL.md)
 covers a local adapter for an existing server and a Python integration

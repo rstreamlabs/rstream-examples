@@ -28,6 +28,10 @@ Both examples read a simulated temperature. Check the result of the
 tool call as well as the list of tools. A server may list a tool and
 still deny a particular caller permission to use it.
 
+For a [stdio client](../private-mcp-stdio/README.md), start the Go
+application on the device. Run the reader on the client machine and
+compare the time of the measurement with the timestamp in the source file.
+
 ## Choose how the example connects
 
 | Where it runs | What to configure |
