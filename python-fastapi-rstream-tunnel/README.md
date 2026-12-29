@@ -143,9 +143,18 @@ through the private stream and prints its response.
 python dial_client.py --path /items/42
 ```
 
-The response starts with HTTP 200 and contains the item JSON. Stop the
-owner when finished. If you change `--name`, use the same value in both
-commands.
+Expect HTTP 200 and the item JSON. Stop the owner when finished.
+
+The client uses the tunnel name to find the running application. Both
+commands default to `python-fastapi-demo`. If you change `--name`, pass
+the same value to both commands. In your own server, set `name` when
+calling `create_tunnel` or pass the current tunnel ID to the client with
+`--name`. A new registration can have a different ID.
+
+If the stream closes before any response arrives, the client exits with
+an error. Check that the server is still running and that the client
+targets the right tunnel. An HTTP 404 means the server responded. Check
+the route you passed with `--path`.
 
 ## Integrate your application
 
